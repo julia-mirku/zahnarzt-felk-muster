@@ -578,6 +578,45 @@ a.cbox:hover .anr{color:var(--ink)}
   .item:active,.steps li:active,.promise li:active,.badge:active,.frame:active{border-color:var(--sage)}
   .door:active{border-color:var(--tile)}
 }
+
+/* v14: compact hours | map, no numbers, slim footer, textured grounds */
+.hm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.weekc .week{font-size:14.5px}
+.weekc .week li{gap:10px}
+.weekc .week li span{white-space:nowrap}
+.weekc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px 14px;transition:box-shadow .25s,border-color .25s}
+.weekc:hover{border-color:var(--sage);box-shadow:0 16px 34px -24px rgba(31,42,48,.45)}
+.weekc .week{margin:0;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.weekc .week:hover{box-shadow:none}
+.weekc .anr{font-size:13.5px;margin-top:8px}
+.weekc .anr+.anr{margin-top:2px}
+.hm .mapcard{grid-column:auto;min-height:0}
+.hm .mapcard img,.c-grid .hm .mapcard img{flex:1 1 auto;height:auto;min-height:120px;aspect-ratio:auto;object-fit:cover}
+.hm .mapcard .mapcap{padding:10px 14px 12px;gap:4px 10px}
+.hm .mapcard .mapcap b{font-size:15.5px}
+.c-grid .cinfo{margin-top:12px}
+.frame .no{display:none}
+.steps .k{width:38px;height:38px}
+.steps .k svg{width:19px;height:19px}
+.tab{gap:0}
+.fbar{padding:10px 0;font-size:13.5px;align-items:center;gap:4px 20px}
+footer nav a{padding:8px 4px}
+footer{border-top:0}
+@media (max-width:640px){
+  .hm{grid-template-columns:1fr}
+  .hm .mapcard img{flex:none;aspect-ratio:640/316;min-height:0}
+  .fbar{padding:8px 0 12px;font-size:12.5px;justify-content:center;text-align:center}
+  footer nav{gap:14px}
+}
+/* grounds: soft washes and textures of one palette, no hard edges */
+main>section{position:relative;isolation:isolate}
+.hero{background:radial-gradient(55% 75% at 92% 8%,color-mix(in srgb,var(--sage-soft) 85%,transparent),transparent 72%),radial-gradient(45% 60% at 0% 100%,color-mix(in srgb,var(--tile-soft) 70%,transparent),transparent 70%)}
+#leistungen::before,#praxis::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+#geschichte{background:radial-gradient(60% 70% at 100% 50%,color-mix(in srgb,var(--sage-soft) 60%,transparent),transparent 70%)}
+#kosten{background:radial-gradient(55% 70% at 0% 40%,color-mix(in srgb,var(--tile-soft) 65%,transparent),transparent 70%),radial-gradient(50% 60% at 100% 90%,color-mix(in srgb,var(--sage-soft) 55%,transparent),transparent 70%)}
+#kontakt{background:radial-gradient(60% 60% at 85% 20%,color-mix(in srgb,var(--sage-soft) 70%,transparent),transparent 70%),radial-gradient(45% 50% at 5% 85%,color-mix(in srgb,var(--tile-soft) 55%,transparent),transparent 70%)}
 </style>
 </head>
 <body>
@@ -673,10 +712,10 @@ a.cbox:hover .anr{color:var(--ink)}
       <p class="rv" data-i18n="stp">So läuft ein Besuch bei uns ab – Schritt für Schritt.</p>
     </div>
     <div class="frames">
-      <figure class="frame rv"><span class="no">1</span><div class="pic"><img src="img/real1.jpg" data-i18n-alt="alt1" alt="Illustration: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Das geht vielen so. Rufen Sie einfach an.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">2</span><div class="pic"><img src="img/real2.jpg" data-i18n-alt="alt2" alt="Illustration: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">3</span><div class="pic"><img src="img/real3.jpg" data-i18n-alt="alt3" alt="Illustration: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Ruhig und ohne Druck – Sie bestimmen das Tempo.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">4</span><div class="pic"><img src="img/real4.jpg" data-i18n-alt="alt4" alt="Illustration: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie rechtzeitig an die nächste Kontrolle und Dentalhygiene.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/real1.jpg" data-i18n-alt="alt1" alt="Illustration: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Das geht vielen so. Rufen Sie einfach an.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/real2.jpg" data-i18n-alt="alt2" alt="Illustration: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/real3.jpg" data-i18n-alt="alt3" alt="Illustration: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Ruhig und ohne Druck – Sie bestimmen das Tempo.</p></figcaption></figure>
+      <figure class="frame rv"><div class="pic"><img src="img/real4.jpg" data-i18n-alt="alt4" alt="Illustration: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie rechtzeitig an die nächste Kontrolle und Dentalhygiene.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -689,10 +728,10 @@ a.cbox:hover .anr{color:var(--ink)}
     </div>
     <div class="svc-grid">
       <div class="tabs" role="tablist" data-i18n-aria="svcl" aria-label="Leistungen">
-        <button class="tab" role="tab" aria-selected="true" data-p="0"><span class="n">1</span><span><b data-i18n="t1">Vorsorge</b><small data-i18n="t1s">Check-up, Hygiene, Kinder</small></span></button>
-        <button class="tab" role="tab" aria-selected="false" data-p="1"><span class="n">2</span><span><b data-i18n="t2">Behandlung</b><small data-i18n="t2s">Füllungen, Wurzelbehandlung, Chirurgie</small></span></button>
-        <button class="tab" role="tab" aria-selected="false" data-p="2"><span class="n">3</span><span><b data-i18n="t3">Schönes Lächeln</b><small data-i18n="t3s">Aligner, Bleaching, Veneers</small></span></button>
-        <button class="tab" role="tab" aria-selected="false" data-p="3"><span class="n">4</span><span><b data-i18n="t4">Zahnersatz &amp; Schutz</b><small data-i18n="t4s">Kronen, Prothesen, Schutzschienen</small></span></button>
+        <button class="tab" role="tab" aria-selected="true" data-p="0"><span><b data-i18n="t1">Vorsorge</b><small data-i18n="t1s">Check-up, Hygiene, Kinder</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-p="1"><span><b data-i18n="t2">Behandlung</b><small data-i18n="t2s">Füllungen, Wurzelbehandlung, Chirurgie</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-p="2"><span><b data-i18n="t3">Schönes Lächeln</b><small data-i18n="t3s">Aligner, Bleaching, Veneers</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-p="3"><span><b data-i18n="t4">Zahnersatz &amp; Schutz</b><small data-i18n="t4s">Kronen, Prothesen, Schutzschienen</small></span></button>
       </div>
       <div>
         <div class="panel on" data-p="0">
@@ -732,9 +771,9 @@ a.cbox:hover .anr{color:var(--ink)}
       <h2 class="rv" data-i18n-html="calmh">Angst vor dem Zahnarzt? <em>Wir nehmen uns Zeit.</em></h2>
       <p class="lead rv" data-i18n="calmp">Viele Menschen gehen mit einem mulmigen Gefühl zum Zahnarzt. Wer Angst hat, wird bei uns besonders ruhig und mit viel Zeit behandelt.</p>
       <ul class="steps">
-        <li class="rv"><span class="k">1</span><div><b data-i18n="c1h">Erst reden, dann behandeln</b><span data-i18n="c1p">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</span></div></li>
-        <li class="rv"><span class="k">2</span><div><b data-i18n="c2h">Ein klarer Plan</b><span data-i18n="c2p">Sie wissen vorher, was gemacht wird und was es kostet – auf Wunsch mit Kostenvoranschlag.</span></div></li>
-        <li class="rv"><span class="k">3</span><div><b data-i18n="c3h">Behutsam, Schritt für Schritt</b><span data-i18n="c3p">Wir gehen behutsam vor – ohne Druck und ohne Eile.</span></div></li>
+        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b data-i18n="c1h">Erst reden, dann behandeln</b><span data-i18n="c1p">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</span></div></li>
+        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></span><div><b data-i18n="c2h">Ein klarer Plan</b><span data-i18n="c2p">Sie wissen vorher, was gemacht wird und was es kostet – auf Wunsch mit Kostenvoranschlag.</span></div></li>
+        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b data-i18n="c3h">Behutsam, Schritt für Schritt</b><span data-i18n="c3p">Wir gehen behutsam vor – ohne Druck und ohne Eile.</span></div></li>
       </ul>
     </div>
   </div>
@@ -812,9 +851,11 @@ a.cbox:hover .anr{color:var(--ink)}
       <div>
         <div class="days" id="days"></div>
         <div class="dayinfo" id="dayinfo"></div>
-        <ul class="week" id="week"></ul>
+        <div class="hm">
+          <div class="weekc"><ul class="week" id="week"></ul><p class="anr" data-i18n="anr1">5 Gehminuten vom HB · in der Fussgängerzone</p><p class="anr" data-i18n="anr2">Parkhäuser Coop/Manor, Bahnhof und Archhöfe in der Nähe</p></div>
+          <a class="cbox mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Untertor%204%2C%208400%20Winterthur" target="_blank" rel="noopener"><img src="img/map_a.svg" data-va="img/map_a.svg" data-vb="img/map.svg" data-i18n-alt="altmap" alt="Karte der Winterthurer Altstadt mit der Praxis und dem Hauptbahnhof" loading="lazy"><span class="mapcap"><span><small data-i18n="adr">Adresse</small><b>Untertor 4, 8400 Winterthur</b></span><span class="go" data-i18n="route">Route planen →</span></span></a>
+        </div>
         <div class="cinfo">
-          <a class="cbox mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Untertor%204%2C%208400%20Winterthur" target="_blank" rel="noopener"><img src="img/map_a.svg" data-va="img/map_a.svg" data-vb="img/map.svg" data-i18n-alt="altmap" alt="Karte der Winterthurer Altstadt mit der Praxis und dem Hauptbahnhof" loading="lazy"><span class="mapcap"><span><small data-i18n="adr">Adresse</small><b>Untertor 4, 8400 Winterthur</b><span class="anr" data-i18n="anr1">5 Gehminuten vom HB · in der Fussgängerzone</span><span class="anr" data-i18n="anr2">Parkhäuser Coop/Manor, Bahnhof und Archhöfe in der Nähe</span></span><span class="go" data-i18n="route">Route planen →</span></span></a>
           <div class="cbox duo"><a href="tel:+41522134466"><small data-i18n="ph">Telefon</small><b>052 213 44 66</b><span data-i18n="call">Anrufen →</span></a><a href="mailto:zahnarztwinterthur@outlook.com"><small data-i18n="mail">E-Mail</small><b class="mail">zahnarztwinterthur@outlook.com</b><span data-i18n="mailgo">Schreiben →</span></a></div>
         </div>
       </div>
