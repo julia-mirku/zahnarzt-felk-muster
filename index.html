@@ -437,16 +437,16 @@ p,li span,.fact{text-wrap:pretty}
 
 /* v11: variant A palette on the same page (switch in the draft bar) */
 html[data-v=a]{
-  --plaster:#F5F0E8; --plaster2:#EFE8DC; --card:#FFFDF9;
-  --ink:#1F2A30; --ink2:#4A565C; --line:#DCD3C5;
-  --tile:#B4502F; --tile-d:#93401F; --tile-soft:#F6E1D6;
+  --plaster:#F7F6F2; --plaster2:#ECEFEA; --card:#FFFFFF;
+  --ink:#1F2A30; --ink2:#4A565C; --line:#E3E5DF;
+  --tile:#B4502F; --tile-d:#93401F; --tile-soft:#F1ECE6;
   --sage:#6F8C7E; --sage-soft:#E2EAE3;
-  --lime:#B4502F; --sky:#6F8C7E; --sun:#D9A441; --coral:#B4502F; --coral-soft:#F6E1D6;
+  --lime:#B4502F; --sky:#6F8C7E; --sun:#C9A36A; --coral:#B4502F; --coral-soft:#F1ECE6;
   --night:#1F2A30; --hpos:55% 50%;
 }
 html[data-v=a] .btn-main{color:#fff}html[data-v=a] .btn-main:hover{background:var(--tile-d)}
 html[data-v=a] .frame:nth-child(4) .no,html[data-v=a] .frame:nth-child(2) .no{color:#fff}
-html[data-v=a] .chip.solo{color:#93401F}html[data-v=a] .door.urgent .go{color:#93401F}html[data-v=a] .door.urgent{border-color:#E9C6B5}
+html[data-v=a] .chip.solo{color:#93401F}html[data-v=a] .door.urgent .go{color:#93401F}html[data-v=a] .door.urgent{border-color:#E3D6CC}
 html[data-v=a] .dot{background:var(--sage);box-shadow:0 0 0 4px var(--sage-soft)}
 html[data-v=a] .promise svg{color:var(--sage)}
 .vsw{display:inline-flex;align-items:center;gap:4px;margin-left:10px;vertical-align:middle;white-space:nowrap}
@@ -519,6 +519,31 @@ footer nav a{display:inline-block;padding:12px 4px}
   .tab .n{width:16px;font-size:20px}
   .tab b{font-size:16px;line-height:1.2}
 }
+
+/* v12 colour: calm photo framed, sage ground, quieter picture numbers */
+#ruhe{background:#E9EEE8}
+html[data-v=b] #ruhe{background:var(--plaster2)}
+.calm-pic{padding:14px;background:#fff;box-shadow:0 20px 50px -30px rgba(31,42,48,.25)}
+.calm-pic img{border-radius:106px 18px 18px 18px}
+.calm-pic:hover img{transform:none}
+#ruhe .dial{margin-top:40px}
+#ruhe .steps li{background:var(--card)}
+#ruhe .dial .faces{max-width:760px}
+@media (min-width:961px){
+  .calm-pic img{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+  .calm-pic{min-height:0}
+  #ruhe .dial{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 40px;align-items:center}
+  #ruhe .dial h3{grid-column:1/-1}
+  #ruhe .dial .dial-out{margin-top:0}
+}
+@media (max-width:960px){.calm-pic img{border-radius:68px 14px 14px 14px}}
+/* picture numbers: one calm colour per variant */
+.frame .no,.frame:nth-child(n) .no{background:var(--ink);color:#fff;box-shadow:0 6px 14px -6px rgba(31,42,48,.5)}
+html[data-v=a] .frame:nth-child(n) .no{background:var(--sage);color:#fff}
+html[data-v=b] .frame:nth-child(n) .no{background:var(--tile);color:#fff}
+/* A: drawings toned towards the sage/stone palette (B keeps their own lime/blue) */
+html[data-v=a] .frame .pic img{filter:saturate(.55) sepia(.2) hue-rotate(-4deg) brightness(1.03)}
+.frame .pic{background:#fff}
 </style>
 </head>
 <body>
@@ -677,12 +702,14 @@ footer nav a{display:inline-block;padding:12px 4px}
         <li class="rv"><span class="k">2</span><div><b data-i18n="c2h">Ein klarer Plan</b><span data-i18n="c2p">Sie wissen vorher, was gemacht wird und was es kostet – auf Wunsch mit Kostenvoranschlag.</span></div></li>
         <li class="rv"><span class="k">3</span><div><b data-i18n="c3h">Behutsam, Schritt für Schritt</b><span data-i18n="c3p">Wir gehen behutsam vor – ohne Druck und ohne Eile.</span></div></li>
       </ul>
+    </div>
+  </div>
+  <div class="wrap">
       <div class="dial rv">
         <h3 data-i18n="dh">Wie nervös sind Sie gerade?</h3>
         <div class="faces" role="group" data-i18n-aria="dh" aria-label="Wie nervös sind Sie gerade?"><button type="button" class="face" data-f="1" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 27q6 6 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f1">Entspannt</span></button><button type="button" class="face" data-f="2" aria-pressed="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28q6 3 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f2">Mulmig</span></button><button type="button" class="face" data-f="3" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f3">Nervös</span></button><button type="button" class="face" data-f="4" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14.5 29.5q2.75 -2.5 5.5 0t5.5 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 14.5l5 -2.5M28 14.5l-5 -2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f4">Ängstlich</span></button><button type="button" class="face" data-f="5" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18.5" r="2.6" fill="currentColor"/><circle cx="25.5" cy="18.5" r="2.6" fill="currentColor"/><ellipse cx="20" cy="28.5" rx="3.2" ry="3.8" stroke="currentColor" stroke-width="2.2"/><path d="M31 9q2 4 0 6q-2-2 0-6z" fill="#7FB3C9"/><path d="M12 14l5 -3.2M28 14l-5 -3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f5">Panisch</span></button></div>
         <div class="dial-out"><p id="dialText"></p><a class="btn btn-main" href="#kontakt" id="dialGo" data-i18n="dgo">Termin anfragen</a></div>
       </div>
-    </div>
   </div>
 </section>
 
@@ -1024,10 +1051,29 @@ const q=new URLSearchParams(location.search).get('lang');
 
 // keep the last two words together: no lonely word on its own line
 function nobr(){const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){const t=n.data.replace(/(^|[^\p{L}])(E|SSO|Check|Teil|Sport)-(?=\p{L})/gu,'$1$2-\u2060');if(t!==n.data)n.data=t}}
+function sbreak(){
+  document.querySelectorAll('br.sb').forEach(b=>b.replaceWith(document.createTextNode(' ')));
+  document.querySelectorAll('main p,main li span,.fact,.dayinfo .note').forEach(el=>el.normalize());
+  const SKIP=/(?:^|[\s(])(Dr|med|dent|z|B|ca|Nr|St|bzw|usw|inkl|u)\.$/;
+  document.querySelectorAll('main p,main li span,.fact,.dayinfo .note').forEach(el=>{
+    for(let guard=0;guard<12;guard++){let done=true;
+      const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+      outer: while(n=tw.nextNode()){const re=/([.!?:])( )(?=[«"„A-ZÄÖÜА-ЯЁ0-9])/g;let m;
+        while(m=re.exec(n.data)){const sp=m.index+1;if(SKIP.test(n.data.slice(0,sp)))continue;
+          const rest=n.data.slice(sp+1);const ws=[...rest.matchAll(/\S+/g)];if(ws.length<4)continue;
+          const top=i=>{const r=document.createRange();r.setStart(n,sp+1+ws[i].index);r.setEnd(n,sp+1+ws[i].index+ws[i][0].length);const c=r.getClientRects();return c.length?Math.round(c[0].top):null};
+          const r0=document.createRange();r0.setStart(n,m.index);r0.setEnd(n,m.index+1);const pc=r0.getClientRects();if(!pc.length)continue;const pt=Math.round(pc[0].top);
+          const t0=top(0),t1=top(1),t2=top(2);if(t0==null||t2==null)continue;
+          if(t0===pt&&(t1>t0||t2>t0)){const after=n.splitText(sp);after.data=after.data.slice(1);const br=document.createElement('br');br.className='sb';after.before(br);done=false;break outer}
+        }}
+      if(done)break}
+  })}
 function glue(){nobr();document.querySelectorAll('h1,h2,h3,p,.q,.go,.tab b,.chip.solo,.anr,.week span,.item h3,li b,li span,.since span,.tab small,.say,.fact,.kick,.dayinfo .note,.cbox b').forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;while(n=tw.nextNode()){if(n.data.trim())last=n}if(!last)return;const d=last.data.replace(/\s+$/,'');const i=Math.max(d.lastIndexOf(' '),d.lastIndexOf('\u00a0'));if(i>0&&d[i]===' '&&d.length-i<=26){last.data=d.slice(0,i)+' '+d.slice(i+1)+last.data.slice(d.length)}})}
-let _gT;new MutationObserver(()=>{clearTimeout(_gT);_gT=setTimeout(glue,30)}).observe(document.body,{subtree:true,childList:true,characterData:true});
+let _gT;const MO=new MutationObserver(()=>{clearTimeout(_gT);_gT=setTimeout(fixAll,30)});const MOO={subtree:true,childList:true,characterData:true};
+function fixAll(){MO.disconnect();glue();sbreak();MO.takeRecords();MO.observe(document.body,MOO)}
+MO.observe(document.body,MOO);let _rT;addEventListener('resize',()=>{clearTimeout(_rT);_rT=setTimeout(fixAll,150)});
 setVar(V);setLang(q==='ru'?'ru':'de');
-glue();
+fixAll();if(document.fonts)document.fonts.ready.then(fixAll);
 if(document.fonts)document.fonts.ready.then(fixDial);
 setInterval(renderStatus,60000);
 </script>
