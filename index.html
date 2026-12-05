@@ -88,8 +88,8 @@ nav.main a:hover{background:var(--tile-soft);color:var(--tile-d)}
 .facts b{color:var(--ink);font-weight:700}
 .hero-pic{position:relative;border-radius:28px 28px 28px 120px;overflow:hidden;width:100%;aspect-ratio:4/5;max-height:calc(100vh - 130px);min-height:440px;background:var(--plaster2);box-shadow:0 30px 60px -30px rgba(65,67,69,.45)}
 .hero-strip{display:none;aspect-ratio:16/9;border-radius:18px 18px 18px 56px;overflow:hidden;margin:0 0 20px;background:var(--plaster2)}
-.hero-strip img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:24% 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-strip img{width:100%;height:100%;object-fit:cover;object-position:32% 50%}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .hero-pic:hover img{transform:scale(1.03)}
 .since{position:absolute;right:18px;bottom:18px;background:var(--card);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px -12px rgba(65,67,69,.4);transition:transform .25s}
 .since:hover{transform:translateY(-3px)}
@@ -326,7 +326,8 @@ footer nav{display:flex;gap:20px}
   .c-grid{align-items:stretch}
   .c-grid>div:first-child{display:flex;flex-direction:column}
   .dayinfo{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .c-grid .cinfo{grid-template-columns:1fr}
+  .c-grid .cinfo{grid-template-columns:1fr 1fr}
+  .c-grid .mapcard img{aspect-ratio:auto;height:150px}
   .svc-grid{align-items:stretch}
   .tabs{position:static}
   .tab{flex:1}
@@ -411,6 +412,18 @@ footer nav{display:flex;gap:20px}
   .tl li::after{left:69px}
   .tl .y{font-size:19px}
 }
+
+/* v8: map card, one-line chips and faces, steady dial */
+.mapcard{grid-column:1/-1;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mapcard img{display:block;width:100%;aspect-ratio:640/316;object-fit:cover;background:var(--plaster2)}
+.mapcard .mapcap{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:14px 20px 16px;flex-wrap:wrap}
+.mapcard .mapcap>span:first-child{display:block}
+.cbox b.mail{font-size:15.5px}
+#why{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:10px}
+#why .chip{flex:1 1 auto;padding:8px 6px;text-align:center;white-space:nowrap}
+.anxrow{margin-bottom:18px}
+.face span{white-space:nowrap}
+@media (max-width:640px){#why{gap:4px}#why .chip{font-size:13px;padding:7px 4px}.face{font-size:11.5px}.dial{padding:18px 14px 16px}.faces{gap:4px}}
 </style>
 </head>
 <body>
@@ -451,7 +464,7 @@ footer nav{display:flex;gap:20px}
     <div>
       <span class="status" id="status"><span class="dot"></span><span id="statusText">…</span></span>
       <h1 data-i18n-html="h1">Ohne Angst. <em>Ohne Überraschungen.</em></h1>
-      <div class="hero-strip"><img src="img/hero2.jpg" alt="Zeichnung: entspannter Patient im Behandlungsstuhl, daneben die Zahnärztin"></div>
+      <div class="hero-strip"><img src="img/hero3.jpg" alt="Illustration: entspannter Patient im Behandlungsstuhl, daneben die lächelnde Zahnärztin"></div>
       <p class="lead" data-i18n="lead">Dr. med. dent. Svetlana Felk behandelt seit 2008 in der Winterthurer Altstadt – behutsam, mit spezieller Behandlung für Angstpatienten und mit Kosten, die Sie vorher kennen. Von der Kontrolle bis zur schnellen Hilfe im Notfall.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#kontakt" data-i18n="cta1">Termin anfragen</a>
@@ -464,7 +477,7 @@ footer nav{display:flex;gap:20px}
       </div>
     </div>
     <div class="hero-pic rv">
-      <img src="img/hero2.jpg" alt="Zeichnung: entspannter Patient im Behandlungsstuhl, daneben die Zahnärztin">
+      <img src="img/hero3.jpg" alt="Illustration: entspannter Patient im Behandlungsstuhl, daneben die lächelnde Zahnärztin">
       <div class="since"><b>2008</b><span data-i18n="since">eigene Praxis in Winterthur</span></div>
     </div>
   </div>
@@ -505,10 +518,10 @@ footer nav{display:flex;gap:20px}
       <p class="rv" data-i18n="stp">So läuft es bei uns – auch wenn Ihnen schon beim Gedanken an den Zahnarzt mulmig wird.</p>
     </div>
     <div class="frames">
-      <figure class="frame rv"><span class="no">1</span><div class="pic"><img src="img/story1.jpg" alt="Zeichnung: ein nervöser Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Damit sind Sie nicht allein. Rufen Sie einfach an.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">2</span><div class="pic"><img src="img/story2.jpg" alt="Zeichnung: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">3</span><div class="pic"><img src="img/story3.jpg" alt="Zeichnung: Patient liest erleichtert einen Kostenvoranschlag" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Ah – so viel kostet das.»</p><p class="fact" data-i18n="st3f">Auf Wunsch mit Kostenvoranschlag. Zinslos in Raten zahlbar.</p></figcaption></figure>
-      <figure class="frame rv"><span class="no">4</span><div class="pic"><img src="img/story4.jpg" alt="Zeichnung: Patient verlässt lächelnd die Praxis in der Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Spezielle Behandlung für Angstpatienten – behutsam und ohne Druck.</p></figcaption></figure>
+      <figure class="frame rv"><span class="no">1</span><div class="pic"><img src="img/real1.jpg" alt="Illustration: ein nachdenklicher Mann mit Telefon auf dem Sofa" loading="lazy"></div><figcaption><p class="say" data-i18n="st1">«Zahnarzt? Mir wird schon beim Gedanken mulmig.»</p><p class="fact" data-i18n="st1f">Damit sind Sie nicht allein. Rufen Sie einfach an.</p></figcaption></figure>
+      <figure class="frame rv"><span class="no">2</span><div class="pic"><img src="img/real2.jpg" alt="Illustration: Zahnärztin erklärt einem Patienten am Zahnmodell die Behandlung" loading="lazy"></div><figcaption><p class="say" data-i18n="st2">«Erst reden, dann behandeln.»</p><p class="fact" data-i18n="st2f">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</p></figcaption></figure>
+      <figure class="frame rv"><span class="no">3</span><div class="pic"><img src="img/real3.jpg" alt="Illustration: entspannter Patient unter einer Decke im Behandlungsstuhl, daneben die Zahnärztin" loading="lazy"></div><figcaption><p class="say" data-i18n="st3">«Hier bin ich in guten Händen.»</p><p class="fact" data-i18n="st3f">Spezielle Behandlung für Angstpatienten – behutsam und ohne Druck.</p></figcaption></figure>
+      <figure class="frame rv"><span class="no">4</span><div class="pic"><img src="img/real4.jpg" alt="Illustration: Patient geht lächelnd durch die Altstadt" loading="lazy"></div><figcaption><p class="say" data-i18n="st4">«Gar nicht so schlimm.»</p><p class="fact" data-i18n="st4f">Auf Wunsch erinnern wir Sie an die nächste Kontrolle.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -570,7 +583,7 @@ footer nav{display:flex;gap:20px}
       </ul>
       <div class="dial rv">
         <h3 data-i18n="dh">Wie nervös sind Sie gerade?</h3>
-        <div class="faces" role="group"><button type="button" class="face" data-f="1" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 27q6 6 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f1">Ganz entspannt</span></button><button type="button" class="face" data-f="2" aria-pressed="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28q6 3 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f2">Etwas mulmig</span></button><button type="button" class="face" data-f="3" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f3">Nervös</span></button><button type="button" class="face" data-f="4" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 30q6 -4 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13l5 2M28 13l-5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f4">Grosse Angst</span></button><button type="button" class="face" data-f="5" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 31q6 -7 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M31 9q2 4 0 6q-2-2 0-6z" fill="#7FB3C9"/><path d="M12 13l5 2M28 13l-5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f5">Sehr grosse Angst</span></button></div>
+        <div class="faces" role="group"><button type="button" class="face" data-f="1" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 27q6 6 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f1">Entspannt</span></button><button type="button" class="face" data-f="2" aria-pressed="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28q6 3 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f2">Mulmig</span></button><button type="button" class="face" data-f="3" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f3">Nervös</span></button><button type="button" class="face" data-f="4" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 30q6 -4 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13l5 2M28 13l-5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f4">Ängstlich</span></button><button type="button" class="face" data-f="5" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 31q6 -7 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M31 9q2 4 0 6q-2-2 0-6z" fill="#7FB3C9"/><path d="M12 13l5 2M28 13l-5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f5">Panisch</span></button></div>
         <div class="dial-out"><p id="dialText"></p><a class="btn btn-main" href="#kontakt" id="dialGo" data-i18n="dgo">Termin anfragen</a></div>
       </div>
     </div>
@@ -640,9 +653,9 @@ footer nav{display:flex;gap:20px}
         <div class="days" id="days"></div>
         <div class="dayinfo" id="dayinfo"></div>
         <div class="cinfo">
+          <a class="cbox mapcard" href="https://maps.google.com/?q=Untertor+4,+8400+Winterthur" target="_blank" rel="noopener"><img src="img/map.svg" alt="" loading="lazy"><span class="mapcap"><span><small data-i18n="adr">Adresse</small><b>Untertor 4, 8400 Winterthur</b></span><span class="go" data-i18n="route">Route planen →</span></span></a>
           <a class="cbox" href="tel:+41522134466"><small data-i18n="ph">Telefon</small><b>052 213 44 66</b><span data-i18n="call">Anrufen →</span></a>
-          <a class="cbox" href="https://maps.google.com/?q=Untertor+4,+8400+Winterthur" target="_blank" rel="noopener"><small data-i18n="adr">Adresse</small><b>Untertor 4, 8400 Winterthur</b><span data-i18n="route">Route planen →</span></a>
-          <a class="cbox" href="mailto:zahnarztwinterthur@outlook.com" style="grid-column:1/-1"><small>E-Mail</small><b>zahnarztwinterthur@outlook.com</b><span data-i18n="mailgo">Schreiben →</span></a>
+          <a class="cbox" href="mailto:zahnarztwinterthur@outlook.com"><small>E-Mail</small><b class="mail">zahnarztwinterthur@outlook.com</b><span data-i18n="mailgo">Schreiben →</span></a>
         </div>
       </div>
       <form class="req rv" id="req" novalidate>
@@ -650,12 +663,12 @@ footer nav{display:flex;gap:20px}
         <p class="sub" data-i18n="fs">Wir rufen Sie so schnell wie möglich zurück.</p>
         <div class="chips" id="why">
           <button type="button" class="chip" aria-pressed="true" data-i18n="w1">Kontrolle</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w2">Dentalhygiene</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="w2">Hygiene</button>
           <button type="button" class="chip" aria-pressed="false" data-i18n="w3">Schmerzen</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w4">Zahnkorrektur</button>
-          <button type="button" class="chip" aria-pressed="false" data-i18n="w5">Etwas anderes</button>
-          <button type="button" class="chip solo" id="anx" aria-pressed="false" data-i18n="anx">Ich bin Angstpatient/in</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="w4">Aligner</button>
+          <button type="button" class="chip" aria-pressed="false" data-i18n="w5">Anderes</button>
         </div>
+        <div class="anxrow"><button type="button" class="chip solo" id="anx" aria-pressed="false" data-i18n="anx">Ich bin Angstpatient/in</button></div>
         <div class="frow">
           <div class="field"><label for="fn" data-i18n="fn">Name</label><input id="fn" autocomplete="name"></div>
           <div class="field"><label for="ft" data-i18n="ft">Telefon</label><input id="ft" type="tel" autocomplete="tel"></div>
@@ -720,7 +733,7 @@ c2h:"Понятный план",c2p:"Вы заранее знаете, что б
 c3h:"Бережно, шаг за шагом",c3p:"Особый подход к пациентам со страхом – без давления и без спешки.",
 costh:"Стоимость, которую вы <em>знаете заранее</em>",costp:"Счёт выставляется по тарифу Швейцарского общества стоматологов SSO – прозрачно и понятно.",
 pr1:"По желанию вы получаете смету на любое лечение.",pr2:"Счёт можно оплатить в рассрочку без процентов.",pr3:"Расчёт по тарифу SSO – в том числе для страховок от несчастных случаев, военной и по инвалидности.",
-sth:"Визит к стоматологу <em>в четырёх картинках</em>",stp:"Так это проходит у нас – даже если вам не по себе от одной мысли о стоматологе.",st1:"«Стоматолог? Мне уже от одной мысли не по себе.»",st1f:"Вы не одни. Просто позвоните.",st2:"«Сначала поговорить, потом лечить.»",st2f:"Понятно объясняем, что предстоит и какие есть альтернативы.",st3:"«А – вот сколько это стоит.»",st3f:"По желанию со сметой. Можно оплатить в рассрочку без процентов.",st4:"«Не так уж и страшно.»",st4f:"Особый подход к пациентам со страхом – бережно и без давления.",dh:"Насколько вы сейчас волнуетесь?",f1:"Совсем спокойно",f2:"Не по себе",f3:"Волнуюсь",f4:"Очень страшно",f5:"Ужасно страшно",dgo:"Записаться",slt:"СМЕТА",sls:"Образец · тариф SSO",stamp:"ПРИМЕР",rate:"Можно оплатить в рассрочку без процентов.",anx:"Я боюсь лечить зубы",k1:"Без страха",k2:"Без сюрпризов",
+sth:"Визит к стоматологу <em>в четырёх картинках</em>",stp:"Так это проходит у нас – даже если вам не по себе от одной мысли о стоматологе.",st1:"«Стоматолог? Мне уже от одной мысли не по себе.»",st1f:"Вы не одни. Просто позвоните.",st2:"«Сначала поговорить, потом лечить.»",st2f:"Понятно объясняем, что предстоит и какие есть альтернативы.",st3:"«Здесь я в надёжных руках.»",st3f:"Особый подход к пациентам со страхом – бережно и без давления.",st4:"«Не так уж и страшно.»",st4f:"По желанию напомним вам о следующем осмотре.",dh:"Насколько вы сейчас волнуетесь?",f1:"Спокойно",f2:"Тревожно",f3:"Волнуюсь",f4:"Страшно",f5:"Паника",dgo:"Записаться",slt:"СМЕТА",sls:"Образец · тариф SSO",stamp:"ПРИМЕР",rate:"Можно оплатить в рассрочку без процентов.",anx:"Я боюсь лечить зубы",k1:"Без страха",k2:"Без сюрпризов",
 calch:"Как складывается цена",calcs:"У каждой процедуры в тарифе SSO установлено число таксовых пунктов (TP). Умножаем на стоимость пункта – получается сумма.",
 segA:"Частные пациенты",segB:"Страховые (UV / MV / IV)",tpl:"Таксовые пункты (TP)",ex:"Пример расчёта, не цена",calcf:"Сколько пунктов у вашего лечения, указано в вашей личной смете.",
 abh:"Dr. med. dent. <em>Светлана Фельк</em>",abp:"Училась в Гейдельберге, более двадцати лет работает в Швейцарии – и с 2008 года ведёт свою практику в старом городе Винтертура.",
@@ -729,7 +742,7 @@ jobt:"АКТУАЛЬНО",jobh:"Мы ищем сотрудника",jobp:"В н�
 tl1h:"Учёба и госэкзамен",tl1p:"Гейдельбергский университет, Германия",tl2h:"Врач-ассистент",tl2p:"в частной практике в Швейцарии",tl3h:"Своя практика",tl3p:"в старом городе Винтертура",tl4y:"сейчас",tl4h:"Особый подход к тем, кому страшно",tl4p:"и детская стоматология, в том числе школьная служба",
 ch:"Будем рады <em>вам</em>",cp:"Пожалуйста, договоритесь о визите заранее – по телефону, по почте или через форму.",
 ph:"Телефон",call:"Позвонить →",adr:"Адрес",route:"Маршрут →",mailgo:"Написать →",
-fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Исправление прикуса",w5:"Другое",
+fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Элайнеры",w5:"Другое",
 fn:"Имя",ft:"Телефон",fw:"Когда вам удобно?",am:"Утром",pm:"После обеда",fm:"Сообщение (по желанию)",fb:"Отправить",
 fsent:"Черновик: форма пока не работает – на готовом сайте заявка придёт прямо в практику.",
 imp:"Выходные данные",dsg:"Защита данных"
@@ -770,7 +783,7 @@ c2h:"A clear plan",c2p:"You know beforehand what will be done and what it costs 
 c3h:"Gently, step by step",c3p:"Special care for anxious patients – no pressure, no rush.",
 costh:"Costs you <em>know in advance</em>",costp:"We bill according to the tariff of the Swiss Dental Association SSO – transparent and easy to follow.",
 pr1:"On request, you get a cost estimate for every treatment.",pr2:"You can pay your bill in interest-free instalments.",pr3:"Billing by the SSO tariff – also for accident, military and disability insurance.",
-sth:"A dentist visit <em>in four pictures</em>",stp:"This is how it goes with us – even if the mere thought of the dentist makes you queasy.",st1:"“The dentist? Just the thought makes me queasy.”",st1f:"You’re not alone. Just give us a call.",st2:"“Talk first, treat second.”",st2f:"We explain clearly what’s ahead – and which alternatives there are.",st3:"“Oh – so that’s what it costs.”",st3f:"A cost estimate if you wish. Payable in interest-free instalments.",st4:"“Not so bad after all.”",st4f:"Special care for anxious patients – gentle and without pressure.",dh:"How nervous are you right now?",f1:"Totally relaxed",f2:"A bit uneasy",f3:"Nervous",f4:"Very anxious",f5:"Extremely anxious",dgo:"Request an appointment",slt:"COST ESTIMATE",sls:"Sample · SSO tariff",stamp:"EXAMPLE",rate:"Also payable in interest-free instalments.",anx:"I’m an anxious patient",
+sth:"A dentist visit <em>in four pictures</em>",stp:"This is how it goes with us – even if the mere thought of the dentist makes you queasy.",st1:"“The dentist? Just the thought makes me queasy.”",st1f:"You’re not alone. Just give us a call.",st2:"“Talk first, treat second.”",st2f:"We explain clearly what’s ahead – and which alternatives there are.",st3:"“I’m in good hands here.”",st3f:"Special care for anxious patients – gentle and without pressure.",st4:"“Not so bad after all.”",st4f:"If you like, we’ll remind you when your next check-up is due.",dh:"How nervous are you right now?",f1:"Relaxed",f2:"Uneasy",f3:"Nervous",f4:"Anxious",f5:"Terrified",dgo:"Request an appointment",slt:"COST ESTIMATE",sls:"Sample · SSO tariff",stamp:"EXAMPLE",rate:"Also payable in interest-free instalments.",anx:"I’m an anxious patient",
 k1:"No fear",k2:"No surprises",calch:"How your bill is calculated",calcs:"Every treatment has a set number of tax points in the SSO tariff. Multiplied by the tax point value, that gives the amount.",
 segA:"Private",segB:"Insurance (UV / MV / IV)",tpl:"Tax points",ex:"Example, not a price",calcf:"How many tax points your treatment has is shown in your personal cost estimate.",
 abh:"Dr. med. dent. <em>Svetlana Felk</em>",abp:"Trained in Heidelberg, working in Switzerland for over twenty years – and with her own practice in Winterthur’s Old Town since 2008.",
@@ -779,7 +792,7 @@ jobt:"NOW HIRING",jobh:"Join our practice",jobp:"There’s an open position in o
 tl1h:"Studies & state exam",tl1p:"Heidelberg University, Germany",tl2h:"Assistant dentist",tl2p:"in a private practice in Switzerland",tl3h:"Own practice",tl3p:"in Winterthur’s Old Town",tl4y:"today",tl4h:"Special care for anxious patients",tl4p:"and children’s dentistry, including the school dental service",
 ch:"We look forward <em>to seeing you</em>",cp:"Please book your appointment in advance – by phone, by email or with the form.",
 ph:"Phone",call:"Call →",adr:"Address",route:"Get directions →",mailgo:"Write →",
-fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Straightening",w5:"Something else",
+fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Aligners",w5:"Other",
 fn:"Name",ft:"Phone",fw:"When suits you?",am:"Morning",pm:"Afternoon",fm:"Message (optional)",fb:"Send request",
 fsent:"Draft: the form isn’t active yet – on the finished site your request goes straight to the practice.",
 imp:"Legal notice",dsg:"Privacy"
@@ -831,7 +844,7 @@ function setLang(l){L=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(v!=null)e.textContent=v});
   document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=T[l][e.dataset.i18nHtml];if(v!=null)e.innerHTML=v});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-  renderStatus();renderDays();calc();if(typeof renderDial==="function")renderDial(false);
+  renderStatus();renderDays();calc();if(typeof renderDial==="function"){renderDial(false);fixDial()}
   try{history.replaceState(null,'',l==='de'?location.pathname+location.hash:'?lang='+l+location.hash)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
@@ -871,6 +884,8 @@ de:["Wunderbar. Dann sehen wir uns zur Kontrolle – und wir erinnern Sie an die
 ru:["Отлично. Тогда ждём вас на осмотр – и сами напомним о следующем.","Это нормально. Заранее понятно объясняем, что предстоит и какие есть альтернативы.","Скажите нам об этом при записи. Вы заранее знаете, что будет сделано и сколько это стоит.","Вы не одни. Для пациентов со страхом у нас особый подход – шаг за шагом, без давления.","Именно тогда стоит сделать первый шаг: осмотр с консультацией и планом лечения – и по желанию смета."],
 en:["Wonderful. Then we’ll see you for a check-up – and remind you when the next one is due.","Perfectly normal. We explain clearly beforehand what’s ahead – and which alternatives there are.","Just tell us when you book. You’ll know beforehand what will be done and what it costs.","You’re not alone. For anxious patients we offer special care – step by step, no pressure.","That’s exactly when the first step is worth it: a check-up with advice and planning – and a cost estimate if you wish."]};
 let fv=2;
+function fixDial(){const p=document.getElementById('dialText');if(!p)return;const keep=p.textContent;p.style.minHeight='';let m=0;DT[L].forEach(t=>{p.textContent=t;m=Math.max(m,p.offsetHeight)});p.textContent=keep;p.style.minHeight=m+'px'}
+addEventListener('resize',fixDial);
 function renderDial(anim){const p=document.getElementById('dialText');const put=()=>{p.textContent=DT[L][fv-1];p.classList.remove('fade')};if(anim){p.classList.add('fade');setTimeout(put,180)}else put();
   document.querySelectorAll('.face').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===fv))}
 document.querySelectorAll('.face').forEach(b=>b.onclick=()=>{fv=+b.dataset.f;renderDial(true)});
@@ -882,6 +897,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const q=new URLSearchParams(location.search).get('lang');
 setLang(['ru','en'].includes(q)?q:'de');
+if(document.fonts)document.fonts.ready.then(fixDial);
 setInterval(renderStatus,60000);
 </script>
 </body>
