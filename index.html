@@ -740,6 +740,8 @@ html[data-v=a] .tab[aria-selected=true]{background:linear-gradient(160deg,var(--
 }
 @media (max-width:640px){.over{letter-spacing:.14em;font-size:11.5px;gap:10px}.over::before{width:28px}}
 
+/* v18: service cards — text centred, no empty tails when a tab has fewer cards */
+@media (min-width:641px){.panel .item:not(.wide){display:flex;flex-direction:column;justify-content:center}}
 /* v18: header scene in the same white frame as the calm picture */
 #kontakt::before{opacity:.17}
 @media (min-width:961px){
