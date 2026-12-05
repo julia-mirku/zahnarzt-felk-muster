@@ -450,7 +450,7 @@ p,li span,.fact{text-wrap:pretty}
       <a href="#kontakt" data-i18n="nav5">Kontakt</a>
     </nav>
     <div class="lang" role="group" aria-label="Sprache">
-      <button data-l="de" aria-pressed="true">DE</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="de" aria-pressed="true">DE</button><button data-l="ru" aria-pressed="false">RU</button>
     </div>
     <a class="btn btn-main hcall" href="tel:+41522134466"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nb">052 213 44 66</span></a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -906,7 +906,7 @@ const q=new URLSearchParams(location.search).get('lang');
 // keep the last two words together: no lonely word on its own line
 function glue(){document.querySelectorAll('h1,h2,h3,p,.q,.go,.tab b,.item h3,li b,li span,.since span,.tab small,.say,.fact,.kick,.dayinfo .note,.cbox b').forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;while(n=tw.nextNode()){if(n.data.trim())last=n}if(!last)return;const d=last.data.replace(/\s+$/,'');const i=Math.max(d.lastIndexOf(' '),d.lastIndexOf('\u00a0'));if(i>0&&d[i]===' '&&d.length-i<=26){last.data=d.slice(0,i)+' '+d.slice(i+1)+last.data.slice(d.length)}})}
 let _gT;new MutationObserver(()=>{clearTimeout(_gT);_gT=setTimeout(glue,30)}).observe(document.body,{subtree:true,childList:true,characterData:true});
-setLang(['ru','en'].includes(q)?q:'de');
+setLang(q==='ru'?'ru':'de');
 glue();
 if(document.fonts)document.fonts.ready.then(fixDial);
 setInterval(renderStatus,60000);
