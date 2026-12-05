@@ -301,6 +301,37 @@ footer nav{display:flex;gap:20px}
 .rate{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15.5px;font-weight:600;color:var(--sage)}
 .rate svg{width:20px;height:20px;flex:none}
 
+/* equal column endings (desktop) */
+@media (min-width:961px){
+  .hero-grid{align-items:stretch}
+  .hero-pic{aspect-ratio:auto;height:100%;max-height:none;min-height:440px}
+  .calm-grid{align-items:stretch}
+  .calm-pic{aspect-ratio:auto;height:100%;position:static}
+  .cost-grid{align-items:stretch}
+  .cost-grid>div:first-child{display:flex;flex-direction:column}
+  .promise{flex:1;grid-auto-rows:1fr}
+  .promise li{align-items:center}
+  .about-grid{align-items:stretch}
+  .about-grid>div:first-child{display:flex;flex-direction:column}
+  .about-grid .badges{margin-bottom:30px}
+  .about-grid .job{margin-top:auto}
+  .tl{display:flex;flex-direction:column;justify-content:space-between;margin-top:0}
+  .c-grid{align-items:stretch}
+  .c-grid>div:first-child{display:flex;flex-direction:column}
+  .dayinfo{flex:1}
+  .svc-grid{align-items:stretch}
+  .tabs{position:static}
+  .tab{flex:1}
+  .hero-pic img,.calm-pic img{position:absolute;inset:0}
+  .calm-pic{position:relative;top:auto;min-height:420px}
+  .tl li:first-child{padding-top:0}
+  .tl li:last-child{padding-bottom:0}
+  .tl li:first-child::after{top:10px}
+  .tl::before{top:16px;bottom:16px}
+  .svc-grid>div:last-child{display:flex;flex-direction:column}
+  .panel.on{flex:1}
+}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -392,7 +423,7 @@ footer nav{display:flex;gap:20px}
       <a href="#kontakt" data-i18n="nav5">Kontakt</a>
     </nav>
     <div class="lang" role="group" aria-label="Sprache">
-      <button data-l="de" aria-pressed="true">DE</button><button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="de" aria-pressed="true">DE</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button>
     </div>
     <a class="btn btn-main hcall" href="tel:+41522134466"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nb">052 213 44 66</span></a>
     <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -645,6 +676,56 @@ footer nav{display:flex;gap:20px}
 <script>
 const T={
 de:{},
+ru:{
+draft:"Черновик сайта от Julia & Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.",
+brand:"Стоматология доктора Фельк",brandsub:"Старый город Винтертура · с 2008",
+nav1:"Услуги",nav2:"Если страшно",nav3:"Стоимость",nav4:"О нас",nav5:"Контакты",
+h1:"Без страха. <em>Без сюрпризов.</em>",
+lead:"Доктор Светлана Фельк с 2008 года лечит в старом городе Винтертура – бережно, с особым подходом к тем, кому страшно, и со стоимостью, которую вы знаете заранее. От осмотра до быстрой помощи при острой боли.",
+phh:"Просто скажите, <em>что случилось</em>",q1:"«У меня болит зуб.»",q2:"«Я боюсь лечить зубы.»",q2p:"Вы не одни. Мы всё объясняем заранее и не торопимся.",q3:"«Мне нужен осмотр.»",q3p:"Осмотр и профессиональная гигиена – мы сами напомним о следующем визите.",q4:"«Сколько это будет стоить?»",q4p:"Расчёт по тарифу SSO – по желанию со сметой.",q4g:"О стоимости",
+cta1:"Записаться",near:"несколько минут пешком от вокзала",mailshort:"Написать письмо",
+althero:"Кабинет с видом на крыши старого города",since:"своя практика в Винтертуре",
+d1h:"Болит зуб?",d1p:"Позвоните – при острой боли мы дадим ближайшее свободное время.",d1g:"Позвонить",
+d2h:"Осмотр и гигиена",d2p:"Регулярный контроль и профессиональная чистка – мы сами напомним о следующем визите.",d2g:"Профилактика",
+d3h:"Боитесь стоматолога?",d3p:"Вы не одни. Мы не торопимся и особенно бережно лечим тех, кому страшно.",d3g:"Как мы работаем",
+svch:"Что мы делаем <em>для ваших зубов</em>",svcp:"От осмотра до коронки: мы охватываем весь спектр общей стоматологии – для взрослых и детей.",
+t1:"Профилактика",t1s:"осмотр, гигиена, дети",t2:"Лечение",t2s:"пломбы, каналы, хирургия",t3:"Красивая улыбка",t3s:"капы, отбеливание, виниры",t4:"Протезы и защита",t4s:"коронки, протезы, шины",
+s1h:"Осмотр и консультация",s1p:"Регулярный контроль, индивидуальная консультация и план лечения – с подробным объяснением и возможными альтернативами.",
+s2h:"Профессиональная гигиена",s2p:"Профессиональная чистка по программе профилактики: мы сами напомним, когда пора на следующую.",
+s3h:"Детская стоматология",s3p:"Бережное лечение детей – в том числе в рамках школьной стоматологической службы.",
+s4h:"Экстренная помощь",s4p:"Острая боль, сломанный зуб, отёк – позвоните, мы найдём время.",
+s5h:"Пломбы",s5p:"Удаляем кариес и надёжно, аккуратно закрываем зуб.",
+s6h:"Лечение каналов",s6p:"Сохраняем собственный зуб, когда воспалён нерв.",
+s7h:"Пародонтология",s7p:"Лечение дёсен и тканей вокруг зуба – чтобы зубы держались крепко.",
+s8h:"Хирургия полости рта",s8p:"Небольшие операции, например удаление зубов мудрости.",
+s9h:"Височно-нижнечелюстной сустав",s9p:"Помощь при болях в суставе и скрежете зубами – с подходящей защитной шиной.",
+s10h:"Исправление прикуса с Invisalign",s10p:"Мягко выравниваем зубы прозрачными, почти незаметными капами – они снимаются, без брекетов и проволоки.",
+s11h:"Отбеливание",s11p:"Более светлые зубы – бережно и под контролем врача.",
+s12h:"Виниры и украшения для зубов",s12p:"Тонкие накладки для красивой улыбки – или маленький блестящий акцент.",
+s13h:"Вкладки, коронки и мосты",s13p:"Прочное и естественное восстановление ослабленных или отсутствующих зубов.",
+s14h:"На имплантах",s14p:"Конструкции на имплантах – несъёмные зубы, которые ощущаются как свои.",
+s15h:"Частичные и полные протезы",s15p:"Удобные съёмные протезы – чтобы жевать, говорить и смеяться.",
+s16h:"Спортивные и защитные шины",s16p:"Индивидуальные шины для спорта и против ночного скрежета.",
+calmh:"Боитесь стоматолога? <em>Мы не торопимся.</em>",calmp:"Многие идут к стоматологу с тревогой. Для таких пациентов у нас особый, спокойный подход.",
+c1h:"Сначала поговорить, потом лечить",c1p:"Понятно объясняем, что предстоит и какие есть альтернативы.",
+c2h:"Понятный план",c2p:"Вы заранее знаете, что будет сделано и сколько это стоит – по желанию со сметой.",
+c3h:"Бережно, шаг за шагом",c3p:"Особый подход к пациентам со страхом – без давления и без спешки.",
+costh:"Стоимость, которую вы <em>знаете заранее</em>",costp:"Счёт выставляется по тарифу Швейцарского общества стоматологов SSO – прозрачно и понятно.",
+pr1:"По желанию вы получаете смету на любое лечение.",pr2:"Счёт можно оплатить в рассрочку без процентов.",pr3:"Расчёт по тарифу SSO – в том числе для страховок от несчастных случаев, военной и по инвалидности.",
+sth:"Визит к стоматологу <em>в четырёх картинках</em>",stp:"Так это проходит у нас – даже если вам не по себе от одной мысли о стоматологе.",st1:"«Стоматолог? Мне уже от одной мысли не по себе.»",st1f:"Вы не одни. Просто позвоните.",st2:"«Сначала поговорить, потом лечить.»",st2f:"Понятно объясняем, что предстоит и какие есть альтернативы.",st3:"«А – вот сколько это стоит.»",st3f:"По желанию со сметой. Можно оплатить в рассрочку без процентов.",st4:"«Не так уж и страшно.»",st4f:"Особый подход к пациентам со страхом – бережно и без давления.",dh:"Насколько вы сейчас волнуетесь?",f1:"Совсем спокойно",f2:"Не по себе",f3:"Волнуюсь",f4:"Очень страшно",f5:"Ужасно страшно",dgo:"Записаться",slt:"СМЕТА",sls:"Образец · тариф SSO",stamp:"ПРИМЕР",rate:"Можно оплатить в рассрочку без процентов.",anx:"Я боюсь лечить зубы",k1:"Без страха",k2:"Без сюрпризов",
+calch:"Как складывается цена",calcs:"У каждой процедуры в тарифе SSO установлено число таксовых пунктов (TP). Умножаем на стоимость пункта – получается сумма.",
+segA:"Частные пациенты",segB:"Страховые (UV / MV / IV)",tpl:"Таксовые пункты (TP)",ex:"Пример расчёта, не цена",calcf:"Сколько пунктов у вашего лечения, указано в вашей личной смете.",
+abh:"Dr. med. dent. <em>Светлана Фельк</em>",abp:"Училась в Гейдельберге, более двадцати лет работает в Швейцарии – и с 2008 года ведёт свою практику в старом городе Винтертура.",
+b1:"Швейцарское общество стоматологов",b2:"Общество стоматологов кантона Цюрих",b3:"Объединение стоматологов Винтертура",
+jobt:"АКТУАЛЬНО",jobh:"Мы ищем сотрудника",jobp:"В нашей практике открыта вакансия. Вы мотивированы и квалифицированы? Будем рады вашему резюме.",jobb:"Отправить резюме",
+tl1h:"Учёба и госэкзамен",tl1p:"Гейдельбергский университет, Германия",tl2h:"Врач-ассистент",tl2p:"в частной практике в Швейцарии",tl3h:"Своя практика",tl3p:"в старом городе Винтертура",tl4y:"сейчас",tl4h:"Особый подход к тем, кому страшно",tl4p:"и детская стоматология, в том числе школьная служба",
+ch:"Будем рады <em>вам</em>",cp:"Пожалуйста, договоритесь о визите заранее – по телефону, по почте или через форму.",
+ph:"Телефон",call:"Позвонить →",adr:"Адрес",route:"Маршрут →",mailgo:"Написать →",
+fh:"Записаться",fs:"Мы перезвоним вам как можно скорее.",w1:"Осмотр",w2:"Гигиена",w3:"Боль",w4:"Исправление прикуса",w5:"Другое",
+fn:"Имя",ft:"Телефон",fw:"Когда вам удобно?",am:"Утром",pm:"После обеда",fm:"Сообщение (по желанию)",fb:"Отправить",
+fsent:"Черновик: форма пока не работает – на готовом сайте заявка придёт прямо в практику.",
+imp:"Выходные данные",dsg:"Защита данных"
+},
 en:{
 draft:"Website draft by Julia & Robin Mirku · preview only – some links and features are not active yet.",
 brand:"Dr. Felk Dental Practice",brandsub:"Winterthur Old Town · since 2008",
@@ -698,13 +779,14 @@ imp:"Legal notice",dsg:"Privacy"
 // capture German defaults
 document.querySelectorAll('[data-i18n]').forEach(e=>{T.de[e.dataset.i18n]=e.textContent});
 document.querySelectorAll('[data-i18n-html]').forEach(e=>{T.de[e.dataset.i18nHtml]=e.innerHTML});
-const DAYS={de:["Mo","Di","Mi","Do","Fr","Sa","So"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
-const DAYL={de:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
+const DAYS={de:["Mo","Di","Mi","Do","Fr","Sa","So"],ru:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
+const DAYL={de:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],ru:["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
 // hours from the practice: [[from,to],...] in minutes
-const DAYON={de:["am Montag","am Dienstag","am Mittwoch","am Donnerstag","am Freitag","am Samstag","am Sonntag"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
+const DAYON={de:["am Montag","am Dienstag","am Mittwoch","am Donnerstag","am Freitag","am Samstag","am Sonntag"],ru:["в понедельник","во вторник","в среду","в четверг","в пятницу","в субботу","в воскресенье"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
 const H=[[[480,720],[780,1050]],[[480,1020]],[[480,720],[810,1110]],[[480,720],[780,1020]],[[480,720],[780,960]],[],[]];
 const S={
 de:{closed:"Geschlossen",today:"Heute",lunch:"Mittagspause",from:"ab ",cont:"durchgehend",openNow:"Jetzt geöffnet · bis ",opensAt:"Geschlossen · öffnet ",heute:"heute",at:" um ",tom:"morgen",hol:"Feiertag · geschlossen · öffnet ",note:"",nd:"Notfalldienst der Zahnärzte: <a href=\"tel:0800336655\">0800 33 66 55</a> (gebührenfrei).",wkn:"Am Wochenende ist die Praxis geschlossen."},
+ru:{closed:"Закрыто",today:"Сегодня",lunch:"Обед",from:"с ",cont:"без перерыва",openNow:"Сейчас открыто · до ",opensAt:"Закрыто · откроется ",heute:"сегодня",at:" в ",tom:"завтра",hol:"Праздник · закрыто · откроется ",note:"",nd:"Дежурная стоматологическая служба: <a href=\"tel:0800336655\">0800 33 66 55</a> (бесплатно).",wkn:"В выходные практика закрыта."},
 en:{closed:"Closed",today:"Today",lunch:"Lunch break",from:"from ",cont:"no break",openNow:"Open now · until ",opensAt:"Closed · opens ",heute:"today",at:" at ",tom:"tomorrow",hol:"Public holiday · closed · opens ",note:"",nd:"Emergency dental service: <a href=\"tel:0800336655\">0800 33 66 55</a> (free of charge).",wkn:"The practice is closed at weekends."}
 };
 // public holidays, canton of Zurich
@@ -778,6 +860,7 @@ mnav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mnav.classList.remove('open
 // nervousness dial
 const DT={
 de:["Wunderbar. Dann sehen wir uns zur Kontrolle – und wir erinnern Sie an die nächste.","Ganz normal. Wir erklären vorher verständlich, was ansteht – und welche Alternativen es gibt.","Sagen Sie es uns bei der Anmeldung. Sie wissen vorher, was gemacht wird und was es kostet.","Damit sind Sie nicht allein. Für Angstpatienten haben wir eine spezielle Behandlung – Schritt für Schritt, ohne Druck.","Gerade dann lohnt sich der erste Schritt: ein Check-up mit Beratung und Planung – und auf Wunsch ein Kostenvoranschlag."],
+ru:["Отлично. Тогда ждём вас на осмотр – и сами напомним о следующем.","Это нормально. Заранее понятно объясняем, что предстоит и какие есть альтернативы.","Скажите нам об этом при записи. Вы заранее знаете, что будет сделано и сколько это стоит.","Вы не одни. Для пациентов со страхом у нас особый подход – шаг за шагом, без давления.","Именно тогда стоит сделать первый шаг: осмотр с консультацией и планом лечения – и по желанию смета."],
 en:["Wonderful. Then we’ll see you for a check-up – and remind you when the next one is due.","Perfectly normal. We explain clearly beforehand what’s ahead – and which alternatives there are.","Just tell us when you book. You’ll know beforehand what will be done and what it costs.","You’re not alone. For anxious patients we offer special care – step by step, no pressure.","That’s exactly when the first step is worth it: a check-up with advice and planning – and a cost estimate if you wish."]};
 let fv=2;
 function renderDial(anim){const p=document.getElementById('dialText');const put=()=>{p.textContent=DT[L][fv-1];p.classList.remove('fade')};if(anim){p.classList.add('fade');setTimeout(put,180)}else put();
@@ -790,7 +873,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const q=new URLSearchParams(location.search).get('lang');
-setLang(q==='en'?'en':'de');
+setLang(['ru','en'].includes(q)?q:'de');
 setInterval(renderStatus,60000);
 </script>
 </body>
