@@ -446,7 +446,7 @@ html[data-v=a]{
 }
 html[data-v=a] .btn-main{color:#fff}html[data-v=a] .btn-main:hover{background:var(--tile-d)}
 html[data-v=a] .frame:nth-child(4) .no,html[data-v=a] .frame:nth-child(2) .no{color:#fff}
-html[data-v=a] .chip.solo{color:#93401F}html[data-v=a] .door.urgent .go{color:#93401F}html[data-v=a] .door.urgent{border-color:#E3D6CC}
+html[data-v=a] .chip.solo{color:var(--tile)}html[data-v=a] .door.urgent .go{color:var(--tile)}html[data-v=a] .door.urgent{border-color:#E3D6CC}
 html[data-v=a] .dot{background:var(--sage);box-shadow:0 0 0 4px var(--sage-soft)}
 html[data-v=a] .promise svg{color:var(--sage)}
 .vsw{display:inline-flex;align-items:center;gap:4px;margin-left:10px;vertical-align:middle;white-space:nowrap}
@@ -684,6 +684,61 @@ html[data-v=b] .tp-quick button[aria-pressed=true]{background:#EEF4DC}
 .contact{padding-top:42px}
 .contact .lead{max-width:none}
 @media (max-width:640px){.contact{padding-top:30px}}
+
+/* v17: premium — one scene across the header, palette taken from it, real plaster ground */
+html[data-v=a]{
+  --plaster:#F5F2EB; --plaster2:#ECE7DC; --card:#FFFFFF;
+  --ink:#1E2A25; --ink2:#4A5550; --line:#E3DDD0;
+  --tile:#3B5045; --tile-d:#2C3D34; --tile-soft:#E6EBE6;
+  --sage:#6F8C7E; --sage-soft:#E3EAE3;
+  --lime:#3B5045; --sky:#6F8C7E; --sun:#B08D57; --coral:#9A7642; --coral-soft:#F2ECE0;
+  --night:#1E2A25; --brass:#B08D57; --brass-d:#86662F; --hpos:70% 50%;
+}
+html[data-v=b]{--brass:#6A8511;--brass-d:#55700A}
+html[data-v=a] h1 em,html[data-v=a] h2 em{color:var(--brass-d)}
+html[data-v=a] .door.urgent{background:linear-gradient(160deg,#F7F2E8,#EFE7D8)}
+/* real material: limewash plaster, barely visible */
+body{background-color:var(--plaster);background-image:url(img/plaster.jpg);background-size:900px;background-blend-mode:multiply}
+#leistungen::before,#praxis::before{display:none}
+/* cards: a soft sheen inside, not flat white */
+.door,.item,.frame,.badge,.steps li,.promise li,.tl .t,.dayinfo,.weekc,.cbox,form.req,.calc,.dial{background-image:linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(165deg,var(--card),color-mix(in srgb,var(--plaster) 55%,var(--card)))}
+/* soft passages between blocks over the plaster */
+#ruhe{background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--sage-soft) 75%,transparent) 200px,color-mix(in srgb,var(--sage-soft) 75%,transparent) calc(100% - 200px),transparent 100%)}
+html[data-v=b] #ruhe{background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--plaster2) 85%,transparent) 200px,color-mix(in srgb,var(--plaster2) 85%,transparent) calc(100% - 200px),transparent 100%)}
+html[data-v=a] .tab[aria-selected=true]{background:linear-gradient(160deg,var(--tile),var(--tile-d));border-color:var(--tile-d)}
+/* header scene */
+.hero::before{display:none}
+.hero{background:none;padding:0;position:relative;overflow:hidden}
+.over{text-transform:uppercase;letter-spacing:.22em;font-size:12.5px;font-weight:600;color:var(--brass-d);display:flex;align-items:center;gap:14px;margin:22px 0 4px}
+.over::before{content:"";width:42px;height:1px;background:var(--brass);flex:none}
+.hero h1{font-weight:400;letter-spacing:-.015em;line-height:1.02}
+.hero h1 em{font-weight:400}
+.status{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.facts{border-top:1px solid color-mix(in srgb,var(--brass) 45%,transparent)}
+.facts svg{color:var(--brass-d)}
+@media (min-width:961px){
+  .hero{min-height:clamp(600px,calc(100svh - 110px),820px);display:flex;align-items:center}
+  .hero-grid{grid-template-columns:minmax(0,560px);position:static;padding:56px 0 72px}
+  .hero-grid>div:first-child{position:relative;z-index:2}
+  .hero h1{font-size:clamp(46px,4.6vw,68px);margin:18px 0 20px}
+  .hero-pic{position:absolute;inset:0;width:auto;height:auto;max-height:none;min-height:0;aspect-ratio:auto;border-radius:0;padding:0;background:var(--plaster2);box-shadow:none;z-index:0}
+  .hero-pic img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;object-position:var(--hpos)}
+  .hero-pic::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,var(--plaster) 0,color-mix(in srgb,var(--plaster) 92%,transparent) 30%,color-mix(in srgb,var(--plaster) 55%,transparent) 46%,transparent 64%),
+               linear-gradient(0deg,var(--plaster) 0,transparent 90px)}
+  .since{right:max(24px,calc((100vw - 1180px)/2));bottom:48px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;border:1px solid rgba(255,255,255,.6)}
+  .since b{color:var(--brass-d);font-weight:400}
+}
+@media (max-width:960px){
+  .hero{padding:0 0 48px}
+  .hero-grid>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  .hero-strip{order:-1;align-self:stretch;max-width:none;width:auto;margin:0 -24px 4px;padding:0;background:none;box-shadow:none;border-radius:0;aspect-ratio:auto;height:min(62vw,420px);position:relative}
+  .hero-strip img{border-radius:0;object-position:var(--hpos)}
+  .hero-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--plaster) 0,transparent 45%)}
+  .hero-grid>div:first-child>.status{margin-top:-28px;position:relative;z-index:1}
+  .hero h1{margin:14px 0 16px}
+}
+@media (max-width:640px){.over{letter-spacing:.14em;font-size:11.5px;gap:10px}.over::before{width:28px}}
 </style>
 </head>
 <body>
@@ -725,7 +780,7 @@ html[data-v=b] .tp-quick button[aria-pressed=true]{background:#EEF4DC}
       <span class="status" id="status"><span class="dot"></span><span id="statusText">…</span></span>
       <p class="over" data-i18n="over">Zahnarztpraxis in der Altstadt Winterthur</p>
       <h1 data-i18n-html="h1">Ohne Angst. <em>Ohne Überraschungen.</em></h1>
-      <div class="hero-strip"><img src="img/hero.jpg" data-va="img/hero.jpg" data-vb="img/hero_b.jpg" data-i18n-alt="altA" alt="Behandlungszimmer mit Holzboden und Blick auf die Altstadt"></div>
+      <div class="hero-strip"><img src="img/hero.jpg" data-va="img/scene.jpg" data-vb="img/hero_b.jpg" data-i18n-alt="altA" alt="Behandlungszimmer mit Holzboden und Blick auf die Altstadt"></div>
       <p class="lead" data-i18n="lead">Dr. med. dent. Svetlana Felk praktiziert seit 2008 in der Winterthurer Altstadt – behutsam, mit spezieller Behandlung für Angstpatienten und mit Kosten, die Sie vorher kennen. Von der Kontrolle bis zur schnellen Hilfe im Notfall.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#kontakt" data-i18n="cta1">Termin anfragen</a>
@@ -737,8 +792,8 @@ html[data-v=b] .tp-quick button[aria-pressed=true]{background:#EEF4DC}
         <a href="mailto:zahnarztwinterthur@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="mailshort">E-Mail schreiben</span></a>
       </div>
     </div>
-    <div class="hero-pic rv">
-      <img src="img/hero.jpg" data-va="img/hero.jpg" data-vb="img/hero_b.jpg" data-i18n-alt="altA" alt="Behandlungszimmer mit Holzboden und Blick auf die Altstadt">
+    <div class="hero-pic">
+      <img src="img/hero.jpg" data-va="img/scene.jpg" data-vb="img/hero_b.jpg" data-i18n-alt="altA" alt="Behandlungszimmer mit Holzboden und Blick auf die Altstadt">
       <div class="since"><b>2008</b><span data-i18n="since">eigene Praxis in Winterthur</span></div>
     </div>
   </div>
@@ -990,7 +1045,7 @@ s5h:"Пломбы",s5p:"Удаляем кариес и аккуратно, на�
 s6h:"Лечение каналов",s6p:"Сохраняем собственный зуб, когда воспалён нерв.",
 s7h:"Пародонтология",s7p:"Лечение дёсен и тканей вокруг зуба – чтобы зубы держались крепко.",
 s8h:"Хирургия полости рта",s8p:"Небольшие операции, например удаление зубов мудрости.",
-s9h:"Височно-нижнечелюстной сустав",s9p:"Помощь при болях в суставе и скрежете зубами – с подходящей защитной шиной.",
+s9h:"Височно-нижнечелюстной сустав",s9p:"Помощь при болях в суставе и скрежете зубами – с подходящей защитной шиной.",
 s10h:"Выравнивание зубов с Invisalign",s10p:"Мягко выравниваем зубы прозрачными, почти незаметными съёмными элайнерами – без брекетов и проволоки.",
 s11h:"Отбеливание",s11p:"Бережное отбеливание зубов под контролем врача.",
 s12h:"Виниры и украшения для зубов",s12p:"Тонкие накладки для красивых передних зубов – или маленький блестящий акцент на зубе.",
