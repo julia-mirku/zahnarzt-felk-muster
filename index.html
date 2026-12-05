@@ -75,7 +75,7 @@ nav.main a:hover{background:var(--tile-soft);color:var(--tile-d)}
 .status:hover{border-color:var(--sage);box-shadow:0 4px 16px -8px rgba(31,42,48,.3)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--sage-soft)}
 .dot.off{background:#B9A48E;box-shadow:0 0 0 4px #EFE6DA}
-.hero h1{font-size:clamp(42px,5vw,68px);margin:18px 0 16px}
+.hero h1{font-size:clamp(36px,3.6vw,54px);margin:16px 0 14px}
 .hero .lead{margin-bottom:26px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 26px;border-top:1px solid var(--line);padding-top:18px}
@@ -93,10 +93,23 @@ nav.main a:hover{background:var(--tile-soft);color:var(--tile-d)}
 .since span{font-size:14.5px;line-height:1.3;color:var(--ink2);max-width:15ch}
 
 /* three doors */
-.doors{padding:0 0 40px}
-.doors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doors{padding:24px 0 56px}
+.doors h2{margin-bottom:6px}
+.alt-h{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink2);margin:-6px 0 18px;display:flex;align-items:center;gap:10px}
+.alt-h::before{content:attr(data-l);font-family:var(--sans);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--tile-d);background:var(--tile-soft);border-radius:999px;padding:3px 9px}
+.hero .alt-h{margin:-4px 0 20px;font-size:20px}
+.contact .alt-h{color:#C9C2B6}
+.contact .alt-h::before{background:rgba(242,163,133,.15);color:#F2A385}
+.doors .alt-h{margin-bottom:28px}
+.doors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px 26px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:transform .25s, box-shadow .25s, border-color .25s;cursor:pointer}
 .door:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(31,42,48,.45);border-color:var(--tile)}
+.door .q{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;transition:color .25s}
+.door .qa{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--tile);line-height:1.3;transition:transform .35s ease, color .25s;display:block}
+.door:hover .qa{transform:translateX(6px);color:var(--tile-d)}
+.door p{margin-top:4px}
+.door.urgent .qa{color:#F2A385}
+.door.urgent:hover .qa{color:#F8C2AC}
 .door .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--tile-soft);color:var(--tile-d);transition:background .25s,color .25s}
 .door:hover .ic{background:var(--tile);color:#fff}
 .door .ic svg{width:26px;height:26px}
@@ -114,7 +127,9 @@ nav.main a:hover{background:var(--tile-soft);color:var(--tile-d)}
 /* services */
 .svc{background:linear-gradient(rgba(234,225,210,0),rgba(234,225,210,.75) 28%,rgba(234,225,210,.75) 72%,rgba(234,225,210,0))}
 .svc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
-.svc-head h2{margin-bottom:0}
+.svc-head h2{margin-bottom:6px}
+.svc-head>div{flex:1 1 56%}.svc-head .lead{flex:1 1 44%}
+.svc-head .alt-h{margin-bottom:0}
 .svc-grid{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start}
 .tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:100px}
 .tab{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .2s, background .2s, box-shadow .2s}
@@ -269,7 +284,7 @@ footer nav{display:flex;gap:20px}
   .hero-grid,.calm-grid,.cost-grid,.about-grid,.c-grid{grid-template-columns:1fr;gap:36px}
   .hero-pic{aspect-ratio:4/3;min-height:0;max-height:none;border-radius:24px 24px 24px 80px}
   .calm-pic{aspect-ratio:4/3;border-radius:80px 24px 24px 24px}
-  .doors-grid{grid-template-columns:1fr}
+  .doors-grid{grid-template-columns:1fr 1fr}
   .svc-grid{grid-template-columns:1fr}
   .tabs{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
@@ -291,6 +306,9 @@ footer nav{display:flex;gap:20px}
   .panel .wide{grid-template-columns:1fr}
   .panel .wide .ph{min-height:180px}
   .cinfo,.frow{grid-template-columns:1fr}
+  .doors-grid{grid-template-columns:1fr}
+  .alt-h{font-size:17px}
+  .door .q{font-size:20px}
   .calc,form.req{padding:22px}
   .eq .sum{font-size:34px}
   .days{gap:4px}
@@ -340,8 +358,9 @@ footer nav{display:flex;gap:20px}
   <div class="wrap hero-grid">
     <div>
       <span class="status" id="status"><span class="dot"></span><span id="statusText">…</span></span>
-      <h1 data-i18n-html="h1">Zahnmedizin mit <em>Ruhe</em> und Zeit.</h1>
-      <p class="lead" data-i18n="lead">Ihre Zahnärztin im Herzen der Winterthurer Altstadt: Kontrolle, Dentalhygiene, Zahnkorrektur mit transparenten Schienen und schnelle Hilfe im Notfall. Behandlung auf Deutsch und Russisch.</p>
+      <h1 data-i18n-html="h1">Keine Angst. <em>Wir sprechen Ihre Sprache.</em></h1>
+      <p class="alt-h" data-alt="h1">Не бойтесь. Мы говорим на вашем языке.</p>
+      <p class="lead" data-i18n="lead">Dr. med. dent. Svetlana Felk behandelt seit 2008 in der Winterthurer Altstadt – auf Deutsch und auf Russisch, behutsam und ohne Eile: Kontrolle, Dentalhygiene, Zahnkorrektur und schnelle Hilfe im Notfall.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#kontakt" data-i18n="cta1">Termin anfragen</a>
         <a class="btn btn-ghost" href="tel:+41522134466"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nb">052 213 44 66</span></a>
@@ -359,33 +378,43 @@ footer nav{display:flex;gap:20px}
   </div>
 </section>
 
-<section class="doors" aria-label="Schnellzugang">
-  <div class="wrap doors-grid">
+<section class="doors" id="saetze" aria-label="Schnellzugang">
+  <div class="wrap">
+    <h2 class="rv" data-i18n-html="phh">Sagen Sie einfach, <em>was los ist</em></h2>
+    <p class="alt-h rv" data-alt="phh">Просто скажите, что случилось</p>
+    <div class="doors-grid">
     <a class="door urgent rv" href="tel:+41522134466">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
-      <h3 data-i18n="d1h">Zahnschmerzen?</h3>
-      <p data-i18n="d1p">Rufen Sie uns direkt an – Notfälle schieben wir dazwischen, so schnell es geht.</p>
+      <span class="q" data-i18n="q1">«Mir tut ein Zahn weh.»</span>
+      <span class="qa" data-alt="q1">«У меня болит зуб.»</span>
+      <p data-i18n="d1p">Rufen Sie direkt an – Notfälle schieben wir dazwischen, so schnell es geht.</p>
       <span class="go"><span data-i18n="d1g">Jetzt anrufen</span> <i>→</i></span>
     </a>
-    <a class="door rv" href="#leistungen" data-tab="0">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.6-4.5-2.2-6.3-.6C3.7 6.6 4 10 5 12.5c.8 2 1 4.5 1.4 6.6.3 1.6 2.4 1.7 2.8.1L10 15.5c.4-1.5 3.6-1.5 4 0l.8 3.7c.4 1.6 2.5 1.5 2.8-.1.4-2.1.6-4.6 1.4-6.6 1-2.5 1.3-5.9-.7-7.6-1.8-1.6-4.7-1-6.3.6z"/></svg></span>
-      <h3 data-i18n="d2h">Kontrolle &amp; Dentalhygiene</h3>
-      <p data-i18n="d2p">Regelmässiger Check-up und professionelle Reinigung – wir erinnern Sie an den nächsten Termin.</p>
-      <span class="go"><span data-i18n="d2g">Zur Vorsorge</span> <i>→</i></span>
-    </a>
     <a class="door rv" href="#ruhe">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-      <h3 data-i18n="d3h">Angst vor dem Zahnarzt?</h3>
-      <p data-i18n="d3p">Damit sind Sie nicht allein. Wir nehmen uns Zeit und behandeln Angstpatienten besonders behutsam.</p>
+      <span class="q" data-i18n="q2">«Ich habe Angst vor der Behandlung.»</span>
+      <span class="qa" data-alt="q2">«Я боюсь лечить зубы.»</span>
+      <p data-i18n="q2p">Damit sind Sie nicht allein. Wir erklären alles vorher und nehmen uns Zeit.</p>
       <span class="go"><span data-i18n="d3g">So gehen wir vor</span> <i>→</i></span>
     </a>
+    <a class="door rv" href="#leistungen" data-tab="0">
+      <span class="q" data-i18n="q3">«Ich brauche eine Kontrolle.»</span>
+      <span class="qa" data-alt="q3">«Мне нужен осмотр.»</span>
+      <p data-i18n="q3p">Check-up und Dentalhygiene – wir erinnern Sie an den nächsten Termin.</p>
+      <span class="go"><span data-i18n="d2g">Zur Vorsorge</span> <i>→</i></span>
+    </a>
+    <a class="door rv" href="#kosten">
+      <span class="q" data-i18n="q4">«Was wird das kosten?»</span>
+      <span class="qa" data-alt="q4">«Сколько это будет стоить?»</span>
+      <p data-i18n="q4p">Abrechnung nach SSO-Tarif – auf Wunsch mit Kostenvoranschlag.</p>
+      <span class="go"><span data-i18n="q4g">Zu den Kosten</span> <i>→</i></span>
+    </a>
+    </div>
   </div>
 </section>
 
 <section class="svc" id="leistungen">
   <div class="wrap">
     <div class="svc-head">
-      <h2 class="rv" data-i18n-html="svch">Alles für Ihre Zähne – <em>unter einem Dach</em></h2>
+      <div><h2 class="rv" data-i18n-html="svch">Was wir für <em>Ihre Zähne</em> tun</h2><p class="alt-h rv" data-alt="svch">Что мы делаем для ваших зубов</p></div>
       <p class="lead rv" data-i18n="svcp">Von der Kontrolle bis zur Krone: Wir decken ein breites Spektrum der allgemeinen Zahnmedizin ab – für Erwachsene und Kinder.</p>
     </div>
     <div class="svc-grid">
@@ -430,13 +459,13 @@ footer nav{display:flex;gap:20px}
     <div class="calm-pic rv"><img src="img/calm.jpg" alt="" loading="lazy"></div>
     <div>
       <h2 class="rv" data-i18n-html="calmh">Angst vor dem Zahnarzt? <em>Wir nehmen uns Zeit.</em></h2>
+      <p class="alt-h rv" data-alt="calmh">Боитесь стоматолога? Мы не торопимся.</p>
       <p class="lead rv" data-i18n="calmp">Viele Menschen gehen mit einem mulmigen Gefühl zum Zahnarzt. Für Angstpatienten haben wir einen eigenen, ruhigen Weg.</p>
       <ul class="steps">
         <li class="rv"><span class="k">1</span><div><b data-i18n="c1h">Erst reden, dann behandeln</b><span data-i18n="c1p">Wir erklären in Ruhe, was ansteht – und welche Alternativen es gibt.</span></div></li>
         <li class="rv"><span class="k">2</span><div><b data-i18n="c2h">Ein klarer Plan</b><span data-i18n="c2p">Sie wissen vorher, was gemacht wird und was es kostet – auf Wunsch mit Kostenvoranschlag.</span></div></li>
         <li class="rv"><span class="k">3</span><div><b data-i18n="c3h">Behutsam, Schritt für Schritt</b><span data-i18n="c3p">Spezielle Behandlung für Angstpatienten – ohne Druck und ohne Eile.</span></div></li>
       </ul>
-      <p class="ru-note rv"><span class="pill">RU</span><span data-i18n="runote">Мы говорим по-русски – auch das nimmt viel Anspannung weg.</span></p>
     </div>
   </div>
 </section>
@@ -445,6 +474,7 @@ footer nav{display:flex;gap:20px}
   <div class="wrap cost-grid">
     <div>
       <h2 class="rv" data-i18n-html="costh">Kosten, die Sie <em>vorher kennen</em></h2>
+      <p class="alt-h rv" data-alt="costh">Стоимость, которую вы знаете заранее</p>
       <p class="lead rv" data-i18n="costp">Wir rechnen nach dem Tarif der Schweizerischen Zahnärzte-Gesellschaft SSO ab – transparent und nachvollziehbar.</p>
       <ul class="promise">
         <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pr1">Auf Wunsch erhalten Sie zu jeder Behandlung einen Kostenvoranschlag.</span></li>
@@ -471,6 +501,7 @@ footer nav{display:flex;gap:20px}
   <div class="wrap about-grid">
     <div>
       <h2 class="rv" data-i18n-html="abh">Dr. med. dent. <em>Svetlana Felk</em></h2>
+      <p class="alt-h rv" data-alt="abh">Ваш стоматолог – Светлана Фельк</p>
       <p class="lead rv" data-i18n="abp">Ausgebildet in Heidelberg, seit über zwanzig Jahren in der Schweiz – und seit 2008 mit eigener Praxis in der Winterthurer Altstadt.</p>
       <div class="badges rv">
         <span class="badge"><b>SSO</b><span data-i18n="b1">Schweizerische Zahnärzte-Gesellschaft</span></span>
@@ -494,6 +525,7 @@ footer nav{display:flex;gap:20px}
 <section class="contact" id="kontakt">
   <div class="wrap">
     <h2 class="rv" data-i18n-html="ch">Wir freuen uns <em>auf Sie</em></h2>
+    <p class="alt-h rv" data-alt="ch">Будем рады вам</p>
     <p class="lead rv" data-i18n="cp">Bitte vereinbaren Sie Ihren Termin vorgängig – telefonisch, per E-Mail oder mit dem Formular.</p>
     <div class="c-grid">
       <div>
@@ -547,14 +579,15 @@ ru:{
 draft:"Черновик сайта от Julia & Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.",
 brand:"Стоматология д-р Фельк",brandsub:"Старый город Винтертура · с 2008",
 nav1:"Услуги",nav2:"Страх? Спокойно.",nav3:"Стоимость",nav4:"О нас",nav5:"Контакты",
-h1:"Стоматология <em>без спешки</em> и с вниманием.",
-lead:"Ваш стоматолог в самом сердце старого Винтертура: осмотр, профессиональная гигиена, исправление прикуса прозрачными капами и быстрая помощь при острой боли. Лечим на русском и немецком.",
+h1:"Не бойтесь. <em>Мы говорим на вашем языке.</em>",
+lead:"Д-р Светлана Фельк с 2008 года лечит в старом городе Винтертура – на русском и на немецком, бережно и без спешки: осмотр, гигиена, исправление прикуса и быстрая помощь при острой боли.",
+phh:"Просто скажите, <em>что случилось</em>",q1:"«У меня болит зуб.»",q2:"«Я боюсь лечить зубы.»",q2p:"Вы не одни. Мы всё объясняем заранее и не торопимся.",q3:"«Мне нужен осмотр.»",q3p:"Осмотр и профессиональная гигиена – мы сами напомним о следующем визите.",q4:"«Сколько это будет стоить?»",q4p:"Расчёт по тарифу SSO – по желанию со сметой.",q4g:"О стоимости",
 cta1:"Записаться",near:"несколько минут пешком от вокзала",mailshort:"Написать письмо",
 althero:"Кабинет с видом на крыши старого города",since:"своя практика в Винтертуре",
-d1h:"Болит зуб?",d1p:"Позвоните нам – экстренных пациентов принимаем вне очереди, как только можем.",d1g:"Позвонить",
+d1h:"Болит зуб?",d1p:"Позвоните сразу – экстренных пациентов принимаем вне очереди, как только можем.",d1g:"Позвонить",
 d2h:"Осмотр и гигиена",d2p:"Регулярный контроль и профессиональная чистка – мы сами напомним о следующем визите.",d2g:"Профилактика",
 d3h:"Боитесь стоматолога?",d3p:"Вы не одни. Мы не торопимся и особенно бережно лечим тех, кому страшно.",d3g:"Как мы работаем",
-svch:"Всё для ваших зубов – <em>в одном месте</em>",svcp:"От осмотра до коронки: мы охватываем весь спектр общей стоматологии – для взрослых и детей.",
+svch:"Что мы делаем <em>для ваших зубов</em>",svcp:"От осмотра до коронки: мы охватываем весь спектр общей стоматологии – для взрослых и детей.",
 t1:"Профилактика",t1s:"осмотр, гигиена, дети",t2:"Лечение",t2s:"пломбы, каналы, хирургия",t3:"Красивая улыбка",t3s:"капы, отбеливание, виниры",t4:"Протезы и защита",t4s:"коронки, протезы, шины",
 s1h:"Осмотр и консультация",s1p:"Регулярный контроль, индивидуальная консультация и план лечения – с подробным объяснением и возможными альтернативами.",
 s2h:"Профессиональная гигиена",s2p:"Профессиональная чистка по программе профилактики: мы сами напомним, когда пора на следующую.",
@@ -596,33 +629,34 @@ en:{
 draft:"Website draft by Julia & Robin Mirku · preview only – some links and features are not active yet.",
 brand:"Dr. Felk Dental Practice",brandsub:"Winterthur Old Town · since 2008",
 nav1:"Treatments",nav2:"Nervous? Relax.",nav3:"Costs",nav4:"About",nav5:"Contact",
-h1:"Dentistry with <em>calm</em> and time.",
-lead:"Your dentist in the heart of Winterthur's Old Town: check-ups, dental hygiene, teeth straightening with clear aligners and fast help in an emergency. Treatment in German and Russian.",
-cta1:"Request an appointment",near:"a few minutes' walk from the station",mailshort:"Send an email",
+h1:"Don’t be afraid. <em>We speak your language.</em>",
+lead:"Dr Svetlana Felk has been treating patients in Winterthur’s Old Town since 2008 – in German and in Russian, gently and without rush: check-ups, hygiene, straightening and fast help in an emergency.",
+phh:"Just tell us <em>what’s wrong</em>",q1:"“I have toothache.”",q2:"“I’m scared of the treatment.”",q2p:"You’re not alone. We explain everything beforehand and take our time.",q3:"“I need a check-up.”",q3p:"Check-up and dental hygiene – we remind you when the next one is due.",q4:"“What will it cost?”",q4p:"Billing by the SSO tariff – with a cost estimate if you wish.",q4g:"See costs",
+cta1:"Request an appointment",near:"a few minutes’ walk from the station",mailshort:"Send an email",
 althero:"Treatment room overlooking the Old Town roofs",since:"own practice in Winterthur",
-d1h:"Toothache?",d1p:"Call us directly – we fit emergencies in as quickly as we can.",d1g:"Call now",
+d1h:"Toothache?",d1p:"Call straight away – we fit emergencies in as quickly as we can.",d1g:"Call now",
 d2h:"Check-up & hygiene",d2p:"Regular check-ups and professional cleaning – we remind you when the next one is due.",d2g:"Prevention",
-d3h:"Afraid of the dentist?",d3p:"You're not alone. We take our time and treat anxious patients with extra care.",d3g:"How we work",
-svch:"Everything for your teeth – <em>under one roof</em>",svcp:"From check-up to crown: we cover the full range of general dentistry – for adults and children.",
+d3h:"Afraid of the dentist?",d3p:"You’re not alone. We take our time and treat anxious patients with extra care.",d3g:"How we work",
+svch:"What we do <em>for your teeth</em>",svcp:"From check-up to crown: we cover the full range of general dentistry – for adults and children.",
 t1:"Prevention",t1s:"check-up, hygiene, children",t2:"Treatment",t2s:"fillings, root canal, surgery",t3:"Beautiful smile",t3s:"aligners, whitening, veneers",t4:"Prosthetics & protection",t4s:"crowns, dentures, splints",
 s1h:"Check-up & advice",s1p:"Regular check-ups, personal advice and planning – with clear information about the treatment and the alternatives.",
 s2h:"Dental hygiene",s2p:"Professional cleaning with a prevention plan and recall: we get in touch when your next cleaning is due.",
-s3h:"Children's dentistry",s3p:"Gentle treatment for little ones, plus the school dental service.",
-s4h:"Emergency treatment",s4p:"Acute pain, a broken tooth, swelling – call us and we'll find a slot.",
+s3h:"Children’s dentistry",s3p:"Gentle treatment for little ones, plus the school dental service.",
+s4h:"Emergency treatment",s4p:"Acute pain, a broken tooth, swelling – call us and we’ll find a slot.",
 s5h:"Fillings",s5p:"Removing decay and sealing the tooth cleanly and durably.",
 s6h:"Root canal treatment",s6p:"Saving your own tooth when the nerve is inflamed.",
 s7h:"Periodontics",s7p:"Treating the gums and the tissue that holds the teeth – so they stay firmly in place.",
 s8h:"Oral surgery",s8p:"Minor procedures in the mouth, such as removing wisdom teeth.",
 s9h:"Jaw joint",s9p:"Help with jaw joint pain and grinding – with a well-fitted protective splint.",
 s10h:"Straightening with clear aligners",s10p:"Gently straightening crooked teeth – almost invisible, removable, no brackets or wires.",
-s11h:"Whitening",s11p:"Brighter teeth, gently whitened under a dentist's supervision.",
+s11h:"Whitening",s11p:"Brighter teeth, gently whitened under a dentist’s supervision.",
 s12h:"Veneers & tooth jewellery",s12p:"Thin shells for a beautiful front – or a small sparkle as tooth jewellery.",
 s13h:"Inlays, crowns & bridges",s13p:"Strong, natural-looking restorations for weakened or missing teeth.",
 s14h:"On implants",s14p:"Implant-supported restorations – fixed teeth that feel like your own.",
 s15h:"Partial & full dentures",s15p:"Well-fitting removable dentures – for chewing, talking and laughing.",
 s16h:"Sports & night guards",s16p:"Custom-made splints for sport and against grinding at night.",
 calmh:"Afraid of the dentist? <em>We take our time.</em>",calmp:"Lots of people feel uneasy about going to the dentist. For anxious patients we have our own, calm approach.",
-c1h:"Talk first, treat second",c1p:"We calmly explain what's ahead – and which alternatives there are.",
+c1h:"Talk first, treat second",c1p:"We calmly explain what’s ahead – and which alternatives there are.",
 c2h:"A clear plan",c2p:"You know beforehand what will be done and what it costs – with a written estimate if you wish.",
 c3h:"Gently, step by step",c3p:"Special care for anxious patients – no pressure, no rush.",
 runote:"Мы говорим по-русски – we speak Russian too, which takes a lot of tension away.",
@@ -630,15 +664,15 @@ costh:"Costs you <em>know in advance</em>",costp:"We bill according to the tarif
 pr1:"On request, you get a cost estimate for every treatment.",pr2:"You can pay your bill in interest-free instalments.",pr3:"Billing by the SSO tariff – also for accident, military and disability insurance.",
 calch:"How the price is made",calcs:"Every treatment has a fixed number of tax points in the SSO tariff. Multiplied by the tax point value, that gives the amount.",
 segA:"Private",segB:"UV / MV / IV",tpl:"Tax points",calcf:"Example calculation. How many tax points your treatment has is shown in your personal cost estimate.",
-abh:"Dr. med. dent. <em>Svetlana Felk</em>",abp:"Trained in Heidelberg, working in Switzerland for over twenty years – and with her own practice in Winterthur's Old Town since 2008.",
-b1:"Swiss Dental Association",b2:"Dental Association of the Canton of Zurich",b3:"Winterthur Dentists' Association",
-jobt:"NEWS",jobh:"We're hiring",jobp:"There's an open position in our practice. Motivated and qualified? We look forward to your application.",jobb:"Apply now",
-tl1h:"Studies & state exam",tl1p:"Heidelberg University, Germany",tl2h:"Assistant dentist",tl2p:"in a private practice in Switzerland",tl3h:"Own practice",tl3p:"in Winterthur's Old Town",tl4y:"today",tl4h:"Treatment in German and Russian",tl4p:"for families, children and anxious patients",
+abh:"Dr. med. dent. <em>Svetlana Felk</em>",abp:"Trained in Heidelberg, working in Switzerland for over twenty years – and with her own practice in Winterthur’s Old Town since 2008.",
+b1:"Swiss Dental Association",b2:"Dental Association of the Canton of Zurich",b3:"Winterthur Dentists’ Association",
+jobt:"NEWS",jobh:"We’re hiring",jobp:"There’s an open position in our practice. Motivated and qualified? We look forward to your application.",jobb:"Apply now",
+tl1h:"Studies & state exam",tl1p:"Heidelberg University, Germany",tl2h:"Assistant dentist",tl2p:"in a private practice in Switzerland",tl3h:"Own practice",tl3p:"in Winterthur’s Old Town",tl4y:"today",tl4h:"Treatment in German and Russian",tl4p:"for families, children and anxious patients",
 ch:"We look forward <em>to seeing you</em>",cp:"Please book your appointment in advance – by phone, by email or with the form.",
 ph:"Phone",call:"Call →",adr:"Address",route:"Get directions →",mailgo:"Write →",
-fh:"Request an appointment",fs:"We'll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Straightening",w5:"Something else",
+fh:"Request an appointment",fs:"We’ll call you back as soon as possible.",w1:"Check-up",w2:"Hygiene",w3:"Pain",w4:"Straightening",w5:"Something else",
 fn:"Name",ft:"Phone",fw:"When suits you?",am:"Morning",pm:"Afternoon",fm:"Message (optional)",fb:"Send request",
-fsent:"Draft: the form isn't active yet – on the finished site your request goes straight to the practice.",
+fsent:"Draft: the form isn’t active yet – on the finished site your request goes straight to the practice.",
 imp:"Legal notice",dsg:"Privacy"
 }};
 // capture German defaults
@@ -655,6 +689,19 @@ ru:{closed:"Закрыто",today:"Сегодня",lunch:"Обед",cont:"без
 en:{closed:"Closed",today:"Today",lunch:"Lunch break",cont:"no break",openNow:"Open now · until ",opensAt:"Closed · opens ",at:" at ",tom:"tomorrow",note:"Please book your appointment in advance.",wkn:"The practice is closed at weekends. If you're in pain, call first thing on Monday."}
 };
 let L='de';
+const ALT={
+h1:{de:"Keine Angst. Wir sprechen Ihre Sprache.",ru:"Не бойтесь. Мы говорим на вашем языке."},
+phh:{de:"Sagen Sie einfach, was los ist",ru:"Просто скажите, что случилось"},
+q1:{de:"«Mir tut ein Zahn weh.»",ru:"«У меня болит зуб.»"},
+q2:{de:"«Ich habe Angst vor der Behandlung.»",ru:"«Я боюсь лечить зубы.»"},
+q3:{de:"«Ich brauche eine Kontrolle.»",ru:"«Мне нужен осмотр.»"},
+q4:{de:"«Was wird das kosten?»",ru:"«Сколько это будет стоить?»"},
+svch:{de:"Was wir für Ihre Zähne tun",ru:"Что мы делаем для ваших зубов"},
+calmh:{de:"Angst vor dem Zahnarzt? Wir nehmen uns Zeit.",ru:"Боитесь стоматолога? Мы не торопимся."},
+costh:{de:"Kosten, die Sie vorher kennen",ru:"Стоимость, которую вы знаете заранее"},
+abh:{de:"Ihre Zahnärztin: Svetlana Felk",ru:"Ваш стоматолог – Светлана Фельк"},
+ch:{de:"Wir freuen uns auf Sie",ru:"Будем рады вам"}
+};
 const fm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
 function zurichNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const wd=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g('weekday'));return{d:wd,m:(+g('hour'))%24*60+(+g('minute'))}}
 let sel=zurichNow().d;
@@ -678,6 +725,7 @@ function renderDays(){const wrap=document.getElementById('days');wrap.innerHTML=
 function setLang(l){L=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(v!=null)e.textContent=v});
   document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=T[l][e.dataset.i18nHtml];if(v!=null)e.innerHTML=v});
+  const al=l==='ru'?'de':'ru';document.querySelectorAll('[data-alt]').forEach(e=>{const v=ALT[e.dataset.alt];if(v)e.textContent=v[al];if(e.classList.contains('alt-h'))e.dataset.l=al.toUpperCase()});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   renderStatus();renderDays();calc();
   try{history.replaceState(null,'',l==='de'?location.pathname+location.hash:'?lang='+l+location.hash)}catch(e){}
