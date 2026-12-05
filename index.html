@@ -688,6 +688,15 @@ html[data-v=b] .tp-quick button[aria-pressed=true]{background:#EEF4DC}
 /* v19: plaster texture as My Beauty Home (bg_putz), tinted to Felk palette */
 html[data-v=a] body{background-color:var(--plaster);background-image:radial-gradient(900px 700px at 0% 4%,rgba(226,234,227,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(111,140,126,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(226,234,227,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(226,234,227,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(111,140,126,.06),transparent 70%),url(img/bg_putz_felk_a.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
 html[data-v=b] body{background-color:var(--plaster);background-image:radial-gradient(900px 700px at 0% 4%,rgba(235,240,224,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(106,133,17,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(235,240,224,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(235,240,224,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(106,133,17,.06),transparent 70%),url(img/bg_putz_felk_b.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
+
+/* v20 */
+/* 1: no edge under the first screen - side washes end inside the hero, roofs fade out fully */
+.hero{background:radial-gradient(55% 75% at 92% 8%,color-mix(in srgb,var(--sage-soft) 85%,transparent),transparent 72%),radial-gradient(45% 42% at 0% 52%,color-mix(in srgb,var(--tile-soft) 70%,transparent),transparent 70%)}
+/* 2: "Angst" block on the same texture as the rest of the page */
+html[data-v] #ruhe{background:transparent}
+/* 4: vacancy card in the Felk palette, like the other cards */
+.job{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--tile)}
+.job:hover{box-shadow:0 16px 34px -22px rgba(31,42,48,.35)}
 </style>
 </head>
 <body>
