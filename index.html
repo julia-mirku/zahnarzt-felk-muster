@@ -714,6 +714,9 @@ html[data-v=a] body{background-color:var(--plaster);background-image:radial-grad
 /* 1: Texture 2 = Beauty Haute Couture plaster, recoloured to Felk greys; page background only, never over photos */
 html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-gradient(900px 700px at 0% 4%,rgba(238,238,238,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(151,191,14,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(238,238,238,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(238,238,238,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(151,191,14,.05),transparent 70%);background-size:1024px 1024px,auto,auto,auto,auto,auto}
 .tsw{margin-left:6px}
+
+/* v22: "Angst" block removed */
+#angst{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -728,7 +731,7 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
     </a>
     <nav class="main" data-i18n-aria="arnav" aria-label="Hauptnavigation">
       <a href="#leistungen" data-i18n="nav1">Leistungen</a>
-      <a href="#ruhe" data-i18n="nav2">Angstpatienten</a>
+      <a href="#angst" data-i18n="nav2">Angstpatienten</a>
       <a href="#kosten" data-i18n="nav3">Kosten</a>
       <a href="#praxis" data-i18n="nav4">Über uns</a>
       <a href="#kontakt" data-i18n="nav5">Kontakt</a>
@@ -742,7 +745,7 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
 </header>
 <div class="mnav" id="mnav">
   <a href="#leistungen" data-i18n="nav1">Leistungen</a>
-  <a href="#ruhe" data-i18n="nav2">Angstpatienten</a>
+  <a href="#angst" data-i18n="nav2">Angstpatienten</a>
   <a href="#kosten" data-i18n="nav3">Kosten</a>
   <a href="#praxis" data-i18n="nav4">Über uns</a>
   <a href="#kontakt" data-i18n="nav5">Kontakt</a>
@@ -783,7 +786,7 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
       <p data-i18n="d1p">Rufen Sie an – bei Notfällen erhalten Sie kurzfristig einen Termin.</p>
       <span class="go"><span data-i18n="d1g">Anrufen</span> <i>→</i></span>
     </a>
-    <a class="door rv" href="#ruhe">
+    <a class="door rv" href="#angst">
       <span class="q" data-i18n="q2">«Ich habe Angst vor der Behandlung.»</span>
       <p data-i18n="q2p">Damit sind Sie nicht allein. Wir erklären alles vorher und nehmen uns Zeit.</p>
       <span class="go"><span data-i18n="d3g">So gehen wir vor</span> <i>→</i></span>
@@ -860,29 +863,6 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
   </div>
 </section>
 
-<section id="ruhe">
-  <div class="wrap calm-grid">
-    <div class="calm-pic rv"><img src="img/calm.jpg" data-i18n-alt="altcalm" alt="Behandlungsstuhl mit Wolldecke, daneben ein Glas Wasser" loading="lazy"></div>
-    <div>
-      <p class="kick rv" data-i18n="k1">Ohne Angst</p>
-      <h2 class="rv" data-i18n-html="calmh">Angst vor dem Zahnarzt? <em>Wir nehmen uns Zeit.</em></h2>
-      <p class="lead rv" data-i18n="calmp">Viele Menschen gehen mit einem mulmigen Gefühl zum Zahnarzt. Wer Angst hat, wird bei uns besonders ruhig und mit viel Zeit behandelt.</p>
-      <ul class="steps">
-        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b data-i18n="c1h">Erst reden, dann behandeln</b><span data-i18n="c1p">Wir erklären verständlich, was ansteht – und welche Alternativen es gibt.</span></div></li>
-        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></span><div><b data-i18n="c2h">Ein klarer Plan</b><span data-i18n="c2p">Sie wissen vorher, was gemacht wird und was es kostet – auf Wunsch mit Kostenvoranschlag.</span></div></li>
-        <li class="rv"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b data-i18n="c3h">Behutsam, Schritt für Schritt</b><span data-i18n="c3p">Wir gehen behutsam vor – ohne Druck und ohne Eile.</span></div></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap">
-      <div class="dial rv">
-        <h3 data-i18n="dh">Wie nervös sind Sie gerade?</h3>
-        <div class="faces" role="group" data-i18n-aria="dh" aria-label="Wie nervös sind Sie gerade?"><button type="button" class="face" data-f="1" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 27q6 6 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f1">Entspannt</span></button><button type="button" class="face" data-f="2" aria-pressed="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28q6 3 12 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f2">Mulmig</span></button><button type="button" class="face" data-f="3" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14 28h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="f3">Nervös</span></button><button type="button" class="face" data-f="4" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18" r="2" fill="currentColor"/><circle cx="25.5" cy="18" r="2" fill="currentColor"/><path d="M14.5 29.5q2.75 -2.5 5.5 0t5.5 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 14.5l5 -2.5M28 14.5l-5 -2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f4">Ängstlich</span></button><button type="button" class="face" data-f="5" aria-pressed="false"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="#FFF4C2" stroke="currentColor" stroke-width="2"/><circle cx="14.5" cy="18.5" r="2.6" fill="currentColor"/><circle cx="25.5" cy="18.5" r="2.6" fill="currentColor"/><ellipse cx="20" cy="28.5" rx="3.2" ry="3.8" stroke="currentColor" stroke-width="2.2"/><path d="M31 9q2 4 0 6q-2-2 0-6z" fill="#7FB3C9"/><path d="M12 14l5 -3.2M28 14l-5 -3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="f5">Panisch</span></button></div>
-        <div class="dial-out"><p id="dialText"></p><a class="btn btn-main" href="#kontakt" id="dialGo" data-i18n="dgo">Termin anfragen</a></div>
-      </div>
-  </div>
-</section>
-
 <section class="cost" id="kosten">
   <div class="wrap cost-grid">
     <div>
@@ -937,7 +917,7 @@ html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-g
       <li class="rv"><span class="y">2003</span><div class="t"><b data-i18n="tl1h">Studium &amp; Staatsexamen</b><span data-i18n="tl1p">Universität Heidelberg, Deutschland</span></div></li>
       <li class="rv"><span class="y">2003</span><div class="t"><b data-i18n="tl2h">Assistenzzahnärztin</b><span data-i18n="tl2p">in einer Privatpraxis in der Schweiz</span></div></li>
       <li class="rv"><span class="y">2008</span><div class="t"><b data-i18n="tl3h">Eigene Praxis</b><span data-i18n="tl3p">in der Winterthurer Altstadt</span></div></li>
-      <li class="rv"><span class="y" data-i18n="tl4y">heute</span><div class="t"><b data-i18n="tl4h">Spezielle Behandlung für Angstpatienten</b><span data-i18n="tl4p">und Kinderzahnmedizin mit schulzahnärztlichem Dienst</span></div></li>
+      <li class="rv" id="angst"><span class="y" data-i18n="tl4y">heute</span><div class="t"><b data-i18n="tl4h">Spezielle Behandlung für Angstpatienten</b><span data-i18n="tl4p">und Kinderzahnmedizin mit schulzahnärztlichem Dienst</span></div></li>
     </ol>
   </div>
 </section>
@@ -1112,7 +1092,7 @@ document.querySelectorAll('[data-i18n]').forEach(e=>{T.de[e.dataset.i18n]=e.text
 document.querySelectorAll('[data-i18n-html]').forEach(e=>{T.de[e.dataset.i18nHtml]=e.innerHTML});
 document.querySelectorAll('[data-i18n-alt]').forEach(e=>{T.de[e.dataset.i18nAlt]=e.getAttribute('alt')});
 document.querySelectorAll('[data-i18n-aria]').forEach(e=>{if(T.de[e.dataset.i18nAria]==null)T.de[e.dataset.i18nAria]=e.getAttribute('aria-label')});
-T.de.arcall=document.querySelector('.hcall').getAttribute('aria-label');T.de.dh=document.querySelector('[data-i18n="dh"]').textContent;T.de.brand=document.querySelector('[data-i18n="brand"]').textContent;
+T.de.arcall=document.querySelector('.hcall').getAttribute('aria-label');T.de.dh=(document.querySelector('[data-i18n="dh"]')||{}).textContent;T.de.brand=document.querySelector('[data-i18n="brand"]').textContent;
 let V=document.documentElement.dataset.v||'a';let TX=document.documentElement.dataset.t||'1';
 const typo=t=>t.replace(/ – /g,'\u00a0– ').replace(/Dr\. med\. dent\./g,'Dr.\u00a0med.\u00a0dent.');
 function setURL(){const p=new URLSearchParams();if(L!=='de')p.set('lang',L);if(V!=='a')p.set('v',V);if(TX!=='1')p.set('tex',TX);const q=p.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
@@ -1217,10 +1197,10 @@ en:["Wonderful. Then we’ll see you for a check-up – and remind you when the 
 let fv=2;
 function fixDial(){const p=document.getElementById('dialText');if(!p)return;const keep=p.textContent;p.style.minHeight='';let m=0;DT[L].forEach(t=>{p.textContent=typo(t);m=Math.max(m,p.offsetHeight)});p.textContent=keep;p.style.minHeight=m+'px'}
 addEventListener('resize',fixDial);
-function renderDial(anim){const p=document.getElementById('dialText');const put=()=>{p.textContent=typo(DT[L][fv-1]);p.classList.remove('fade')};if(anim){p.classList.add('fade');setTimeout(put,180)}else put();
+function renderDial(anim){const p=document.getElementById('dialText');if(!p)return;const put=()=>{p.textContent=typo(DT[L][fv-1]);p.classList.remove('fade')};if(anim){p.classList.add('fade');setTimeout(put,180)}else put();
   document.querySelectorAll('.face').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===fv))}
 document.querySelectorAll('.face').forEach(b=>b.onclick=()=>{fv=+b.dataset.f;renderDial(true)});
-document.getElementById('dialGo').addEventListener('click',()=>{if(fv>=3)anx.setAttribute('aria-pressed','true')});
+(document.getElementById('dialGo')||{addEventListener(){}}).addEventListener('click',()=>{if(fv>=3)anx.setAttribute('aria-pressed','true')});
 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
