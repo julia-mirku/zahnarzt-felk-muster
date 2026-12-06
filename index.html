@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" translate="no">
 <head>
-<script>document.documentElement.classList.add("js");document.documentElement.dataset.v=new URLSearchParams(location.search).get("v")==="b"?"b":"a";document.documentElement.dataset.t=new URLSearchParams(location.search).get("t")==="2"?"2":"1"</script>
+<script>document.documentElement.classList.add("js");document.documentElement.dataset.v=new URLSearchParams(location.search).get("v")==="b"?"b":"a";document.documentElement.dataset.t=new URLSearchParams(location.search).get("tex")==="2"?"2":"1"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
@@ -1115,7 +1115,7 @@ document.querySelectorAll('[data-i18n-aria]').forEach(e=>{if(T.de[e.dataset.i18n
 T.de.arcall=document.querySelector('.hcall').getAttribute('aria-label');T.de.dh=document.querySelector('[data-i18n="dh"]').textContent;T.de.brand=document.querySelector('[data-i18n="brand"]').textContent;
 let V=document.documentElement.dataset.v||'a';let TX=document.documentElement.dataset.t||'1';
 const typo=t=>t.replace(/ – /g,'\u00a0– ').replace(/Dr\. med\. dent\./g,'Dr.\u00a0med.\u00a0dent.');
-function setURL(){const p=new URLSearchParams();if(L!=='de')p.set('lang',L);if(V!=='a')p.set('v',V);if(TX!=='1')p.set('t',TX);const q=p.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
+function setURL(){const p=new URLSearchParams();if(L!=='de')p.set('lang',L);if(V!=='a')p.set('v',V);if(TX!=='1')p.set('tex',TX);const q=p.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
 function setVar(v){V=v;document.documentElement.dataset.v=v;
   document.querySelectorAll('[data-va]').forEach(e=>{e.src=v==='b'?e.dataset.vb:e.dataset.va});
   document.querySelectorAll('.hero-pic img,.hero-strip img').forEach(e=>{e.dataset.i18nAlt=v==='b'?'altB':'altA';e.alt=T[L][e.dataset.i18nAlt]||T.de[e.dataset.i18nAlt]});
