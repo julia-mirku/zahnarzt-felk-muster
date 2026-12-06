@@ -743,8 +743,8 @@ footer .legal a{color:var(--tile-d)}
 .mvsw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .hm .mapcard{position:relative}
 .hm .mapcard img.mva,.hm .mapcard .mvb{display:none}
-.hm[data-mv="a"] .mapcard img.mvn{display:none}
-.hm[data-mv="a"] .mapcard img.mva{display:block}
+.hm[data-mv="a"] .mapcard img.mvn{visibility:hidden}
+.hm[data-mv="a"] .mapcard img.mva{display:block;position:absolute;left:0;top:0;width:100%;aspect-ratio:auto;min-height:0;object-fit:cover}
 .hm[data-mv="b"] .mapcard img.mvn{visibility:hidden}
 .hm[data-mv="b"] .mapcard .mvb{display:block;position:absolute;left:0;top:0;width:100%}
 .mvb-bg{fill:var(--plaster2)}
@@ -1288,8 +1288,8 @@ setInterval(renderStatus,60000);
 
 /* v30: map variants */
 (()=>{const hm=document.querySelector('.hm'),sw=document.querySelector('.mvsw');if(!hm||!sw)return;
-const n=hm.querySelector('img.mvn'),b=hm.querySelector('.mvb');
-const fit=()=>{if(b&&n)b.style.height=n.offsetHeight+'px'};
+const n=hm.querySelector('img.mvn'),b=hm.querySelector('.mvb'),a=hm.querySelector('img.mva');
+const fit=()=>{if(n){const h=n.offsetHeight+'px';if(b)b.style.height=h;if(a)a.style.height=h}};
 sw.querySelectorAll('button').forEach(x=>x.onclick=()=>{hm.dataset.mv=x.dataset.mv;sw.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));fit()});
 addEventListener('resize',fit);addEventListener('load',fit);fit()})();
 </script>
