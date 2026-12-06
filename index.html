@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" translate="no">
 <head>
-<script>document.documentElement.classList.add("js");document.documentElement.dataset.v=new URLSearchParams(location.search).get("v")==="b"?"b":"a"</script>
+<script>document.documentElement.classList.add("js");document.documentElement.dataset.v=new URLSearchParams(location.search).get("v")==="b"?"b":"a";document.documentElement.dataset.t=new URLSearchParams(location.search).get("t")==="2"?"2":"1"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
@@ -697,11 +697,28 @@ html[data-v] #ruhe{background:transparent}
 /* 4: vacancy card in the Felk palette, like the other cards */
 .job{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--tile)}
 .job:hover{box-shadow:0 16px 34px -22px rgba(31,42,48,.35)}
+
+/* v21 */
+/* 2: colours taken from the real practice site zahnarzt-winterthur-felk.ch (variant A) */
+html[data-v=a]{
+  --plaster:#F4F4F4; --plaster2:#EEEEEE; --line:#CCCCCC;
+  --ink:#252525; --ink2:#5D626C;
+  --tile:#97BF0E; --tile-d:#7FA10C; --tile-soft:#EFF5DA;
+  --sage:#5D626C; --sage-soft:#EEEEEE;
+  --lime:#97BF0E; --coral:#97BF0E; --coral-soft:#EFF5DA; --night:#111111;
+}
+html[data-v=a] .chip.solo,html[data-v=a] .door.urgent .go{color:#5E7A0A}
+html[data-v=a] .door.urgent{border-color:#CCCCCC}
+/* Texture 1 (My Beauty Home) for A, retinted to the new background */
+html[data-v=a] body{background-color:var(--plaster);background-image:radial-gradient(900px 700px at 0% 4%,rgba(238,238,238,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(151,191,14,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(238,238,238,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(238,238,238,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(151,191,14,.05),transparent 70%),url(img/bg_putz_felk_a2.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
+/* 1: Texture 2 = Beauty Haute Couture plaster, recoloured to Felk greys; page background only, never over photos */
+html[data-t="2"][data-v] body{background-image:url(img/putz2_felk.webp),radial-gradient(900px 700px at 0% 4%,rgba(238,238,238,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(151,191,14,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(238,238,238,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(238,238,238,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(151,191,14,.05),transparent 70%);background-size:1024px 1024px,auto,auto,auto,auto,auto}
+.tsw{margin-left:6px}
 </style>
 </head>
 <body>
 
-<div id="draft"><span data-i18n="draft">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span class="vsw" role="group" data-i18n-aria="varl" aria-label="Farbvariante"><small data-i18n="vart">Farbvariante</small><button type="button" data-vv="a" aria-pressed="true">A</button><button type="button" data-vv="b" aria-pressed="false">B</button></span></div>
+<div id="draft"><span data-i18n="draft">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span class="vsw" role="group" data-i18n-aria="varl" aria-label="Farbvariante"><small data-i18n="vart">Farbvariante</small><button type="button" data-vv="a" aria-pressed="true">A</button><button type="button" data-vv="b" aria-pressed="false">B</button></span><span class="vsw tsw" role="group" data-i18n-aria="texl" aria-label="Textur"><small data-i18n="texl">Textur</small><button type="button" data-tt="1" aria-pressed="true">1</button><button type="button" data-tt="2" aria-pressed="false">2</button></span></div>
 
 <header id="top">
   <div class="wrap hbar">
@@ -1030,7 +1047,7 @@ fh:"Записаться",fs:"Мы перезвоним вам как можно
 fn:"Имя",ft:"Телефон",fw:"Когда вам удобно?",am:"Утром",pm:"После обеда",fm:"Сообщение (по желанию)",fb:"Отправить заявку",
 fsent:"Черновик: форма пока не работает – на готовом сайте заявка придёт прямо в практику.",
 imp:"Правовая информация",dsg:"Защита данных",
-over:"Стоматология в старом городе Винтертура",vart:"Вариант цвета",varl:"Вариант цвета",
+over:"Стоматология в старом городе Винтертура",vart:"Вариант цвета",varl:"Вариант цвета",texl:"Фактура",
 s1a:"Регулярный стоматологический осмотр",s1b:"Индивидуальная консультация и план лечения",s1c:"Подробно о предстоящем лечении",s1d:"Понятно о возможных вариантах",
 costbtn:"Запросить смету",langl:"Языки приёма:",lang1:"немецкий",lang2:"русский",prod:"Мы работаем с продуктами Oral-B и GABA.",
 anr1:"5 минут пешком от вокзала · пешеходная зона",anr2:"Рядом парковки Coop/Manor, Bahnhof и Archhöfe",mail:"Эл. почта",fe:"Эл. почта (по желанию)",
@@ -1096,14 +1113,16 @@ document.querySelectorAll('[data-i18n-html]').forEach(e=>{T.de[e.dataset.i18nHtm
 document.querySelectorAll('[data-i18n-alt]').forEach(e=>{T.de[e.dataset.i18nAlt]=e.getAttribute('alt')});
 document.querySelectorAll('[data-i18n-aria]').forEach(e=>{if(T.de[e.dataset.i18nAria]==null)T.de[e.dataset.i18nAria]=e.getAttribute('aria-label')});
 T.de.arcall=document.querySelector('.hcall').getAttribute('aria-label');T.de.dh=document.querySelector('[data-i18n="dh"]').textContent;T.de.brand=document.querySelector('[data-i18n="brand"]').textContent;
-let V=document.documentElement.dataset.v||'a';
+let V=document.documentElement.dataset.v||'a';let TX=document.documentElement.dataset.t||'1';
 const typo=t=>t.replace(/ – /g,'\u00a0– ').replace(/Dr\. med\. dent\./g,'Dr.\u00a0med.\u00a0dent.');
-function setURL(){const p=new URLSearchParams();if(L!=='de')p.set('lang',L);if(V!=='a')p.set('v',V);const q=p.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
+function setURL(){const p=new URLSearchParams();if(L!=='de')p.set('lang',L);if(V!=='a')p.set('v',V);if(TX!=='1')p.set('t',TX);const q=p.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
 function setVar(v){V=v;document.documentElement.dataset.v=v;
   document.querySelectorAll('[data-va]').forEach(e=>{e.src=v==='b'?e.dataset.vb:e.dataset.va});
   document.querySelectorAll('.hero-pic img,.hero-strip img').forEach(e=>{e.dataset.i18nAlt=v==='b'?'altB':'altA';e.alt=T[L][e.dataset.i18nAlt]||T.de[e.dataset.i18nAlt]});
-  document.querySelectorAll('.vsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vv===v));setURL()}
-document.querySelectorAll('.vsw button').forEach(b=>b.onclick=()=>setVar(b.dataset.vv));
+  document.querySelectorAll('.vsw button[data-vv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vv===v));setURL()}
+document.querySelectorAll('.vsw button[data-vv]').forEach(b=>b.onclick=()=>setVar(b.dataset.vv));
+function setTex(t){TX=t;document.documentElement.dataset.t=t;document.querySelectorAll('.tsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tt===t));setURL()}
+document.querySelectorAll('.tsw button').forEach(b=>b.onclick=()=>setTex(b.dataset.tt));document.querySelectorAll('.tsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tt===TX));
 const DAYS={de:["Mo","Di","Mi","Do","Fr","Sa","So"],ru:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
 const DAYL={de:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],ru:["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
 // hours from the practice: [[from,to],...] in minutes
